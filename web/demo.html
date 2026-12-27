@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Editor demo · TopSight LaTeX</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/codemirror.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color: #25242b;
+        --red: #951d37;
+        --line: #e3e3e6;
+        --soft: #f9edef;
+        background: #fff;
+      }
+      button,
+      a {
+        font: inherit;
+        font-weight: 550;
+        color: inherit;
+        border: 0;
+        border-radius: 8px;
+        background: white;
+        padding: 8px 12px;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 13px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+      }
+      button:hover,
+      a:hover {
+        background: #f5f5f7;
+      }
+      button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .primary {
+        color: #fff;
+        background: var(--red);
+      }
+      .primary:hover {
+        background: #79192d;
+      }
+      nav,
+      .bar,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      nav {
+        height: 61px;
+        padding: 0 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        font:
+          700 23px Georgia,
+          serif;
+        color: var(--red);
+        letter-spacing: -1px;
+        margin-right: 12px;
+      }
+      .active {
+        color: var(--red);
+        background: var(--soft);
+        padding: 7px 12px;
+        font-weight: 600;
+        border-radius: 7px;
+        font-size: 13px;
+      }
+      .fill {
+        flex: 1;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr) minmax(
+            300px,
+            1fr
+          );
+        height: calc(100dvh - 61px);
+      }
+      section {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+      }
+      .bar {
+        height: 48px;
+        flex: none;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .bar button {
+        padding: 4px 10px;
+        font-size: 18px;
+      }
+      .bar span {
+        color: #63636f;
+        font-size: 12px;
+      }
+      #source {
+        flex: 1;
+        min-height: 0;
+      }
+      .CodeMirror {
+        height: 100%;
+        font:
+          14px/1.7 Menlo,
+          Consolas,
+          monospace;
+        color: #222c3d;
+      }
+      .CodeMirror-lines {
+        padding-block: 15px;
+      }
+      .CodeMirror pre.CodeMirror-line {
+        padding-inline: 10px;
+      }
+      .CodeMirror .cm-tag,
+      .CodeMirror .cm-keyword {
+        color: var(--red);
+      }
+      .CodeMirror .cm-bracket {
+        color: #3859ac;
+      }
+      .CodeMirror-gutters {
+        background: #fafafa;
+        border-right: 1px solid var(--line);
+      }
+      .CodeMirror-linenumber {
+        padding: 0 8px;
+        color: #9096a0;
+      }
+      .current {
+        background: #faf2f4;
+      }
+      .preview {
+        border-inline: 1px solid var(--line);
+      }
+      .stage {
+        flex: 1;
+        background: #f2f3f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        min-height: 0;
+      }
+      .stage button {
+        padding: 0;
+        background: none;
+        border-radius: 0;
+        max-height: 100%;
+        width: 100%;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: calc(100dvh - 202px);
+        object-fit: contain;
+        filter: drop-shadow(0 2px 5px #15172118);
+      }
+      .note {
+        font-size: 12px;
+        color: #62626e;
+        padding: 8px 14px;
+        border-top: 1px solid var(--line);
+      }
+      .spark {
+        color: var(--red);
+        font-size: 21px;
+      }
+      .panel {
+        padding: clamp(18px, 2vw, 34px);
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex: 1;
+      }
+      h1 {
+        font-size: 19px;
+        line-height: 1.35;
+        letter-spacing: -0.3px;
+        margin: 6px 0 0;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+        color: #62616a;
+        line-height: 1.65;
+      }
+      .panel button,
+      .panel a {
+        align-self: stretch;
+        border: 1px solid var(--line);
+        padding: 10px;
+      }
+      .panel a {
+        color: var(--red);
+      }
+      .panel button.primary {
+        border-color: transparent;
+      }
+      hr {
+        margin: 10px 0;
+        border: 0;
+        border-top: 1px solid var(--line);
+      }
+      dialog {
+        width: min(1300px, 95vw);
+        padding: 18px;
+        border: 0;
+        border-radius: 14px;
+        color: inherit;
+      }
+      dialog::backdrop {
+        background: #16182099;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 15px 0;
+      }
+      .pair img {
+        margin-top: 8px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 950px) {
+        main {
+          display: flex;
+          flex-direction: column;
+          height: auto;
+        }
+        .preview {
+          order: -2;
+          border: 0;
+        }
+        section:last-child {
+          order: -1;
+        }
+        .stage {
+          padding: 14px;
+        }
+        .stage img {
+          max-height: none;
+        }
+        #source {
+          flex: 0 0 340px;
+        }
+        .bar {
+          border-block: 1px solid var(--line);
+        }
+        nav {
+          gap: 4px;
+          padding: 0 10px;
+        }
+        .brand {
+          font-size: 17px;
+          margin-right: 0;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .panel button,
+        .panel a {
+          align-self: start;
+        }
+      }
+      @media (max-width: 690px) {
+        nav {
+          flex-wrap: wrap;
+          height: auto;
+          padding: 8px;
+        }
+        .brand {
+          width: 100%;
+        }
+        nav a,
+        nav button,
+        .active {
+          padding: 6px;
+          font-size: 12px;
+        }
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        .bar {
+          padding: 0 8px;
+          gap: 4px;
+        }
+        .bar a {
+          padding: 6px;
+        }
+        .pair img {
+          max-height: 34vh;
+        }
+        dialog .row {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-width: 410px) {
+        nav .active {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <b class="brand">TopSight LaTeX</b>
+      <a id="back" href="./" data-zh="模板工坊">Studio</a>
+      <span class="active" data-zh="编辑器演示">Editor demo</span>
+      <div class="fill"></div>
+      <button id="language" data-zh="English">中文</button>
+      <a
+        id="mac"
+        class="primary"
+        href="https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/download/v0.5.0/TopSight-LaTeX-v0.5.0-Mac.zip"
+        data-zh="下载 Mac 版 ↓"
+        >Download for Mac ↓</a
+      >
+    </nav>
+    <main>
+      <section>
+        <div class="bar">
+          <b>main.tex</b>
+          <div class="fill"></div>
+          <span data-zh="只读示例">Read-only example</span>
+        </div>
+        <div id="source"></div>
+        <div class="note" data-zh="下载 .tex 文件即可编辑完整源码。">
+          Download the .tex file to edit the full source.
+        </div>
+      </section>
+      <section class="preview">
+        <div class="bar">
+          <b>PDF</b><button id="prev" aria-label="Previous slide">‹</button
+          ><span id="count" aria-live="polite"></span
+          ><button id="next" aria-label="Next slide">›</button>
+          <div class="fill"></div>
+          <a download id="tex">.tex ↓</a
+          ><a download id="pdf" class="primary">PDF ↓</a>
+        </div>
+        <div class="stage">
+          <button id="locate">
+            <img id="slide" width="1920" height="1080" alt="" />
+          </button>
+        </div>
+        <div class="note" data-zh="已编译的示例 · 点击幻灯片定位本页源码">
+          Precompiled example · Click the slide to find its source
+        </div>
+      </section>
+      <section>
+        <div class="bar">
+          <b class="spark">✧</b><b data-zh="AI 助手演示">AI assistant demo</b>
+        </div>
+        <div class="panel">
+          <h1 data-zh="把两组成绩改成对照表">
+            Turn two lists of scores into a table
+          </h1>
+          <p
+            data-zh="对比第 2 页的两种排版，再选择是否应用。演示使用预先编译的示例，不调用模型。"
+          >
+            Compare two layouts for slide 2 and decide which to keep. This
+            example uses a preset edit and makes no AI calls.
+          </p>
+          <button class="primary" id="compare" data-zh="对比两种排版">
+            Compare layouts
+          </button>
+          <button id="undo" data-zh="撤销表格排版" hidden>
+            Undo table layout
+          </button>
+          <p role="status" id="status"></p>
+          <hr />
+          <h2 data-zh="用自己的文稿试试">Work on your own slides</h2>
+          <p
+            data-zh="Mac 版支持本机编译、拖动编辑和源码定位。配置自己的 API Key 后，视觉模型可以查看 PDF、修改源码和修复编译错误。"
+          >
+            Compile locally, move elements and jump to source on Mac. Connect a
+            vision model with your API key to review the PDF, revise the source
+            and fix compilation errors.
+          </p>
+          <a
+            href="https://github.com/dhtm6188-dot/TopSight-LaTeX/blob/main/MAC.md"
+            id="guide"
+            data-zh="安装与使用说明 ↗"
+            >Mac setup guide ↗</a
+          >
+          <p data-zh="需要 macOS、Python 3.9+ 和 MacTeX。">
+            Requires macOS, Python 3.9+ and MacTeX.
+          </p>
+        </div>
+      </section>
+    </main>
+    <dialog id="review" aria-labelledby="reviewTitle">
+      <h2 id="reviewTitle" data-zh="对比第 2 页">Compare slide 2</h2>
+      <div class="pair">
+        <div>
+          <b data-zh="原始列表">Original lists</b
+          ><img src="slides/page-2.png" alt="Score lists" />
+        </div>
+        <div>
+          <b data-zh="对照表">Comparison table</b
+          ><img src="slides/table-2.png" alt="Scores in a table" />
+        </div>
+      </div>
+      <div class="row">
+        <button id="cancel" data-zh="返回">Back</button>
+        <div class="fill"></div>
+        <button id="lists" data-zh="使用列表">Use lists</button
+        ><button class="primary" id="apply" data-zh="使用表格">
+          Use table
+        </button>
+      </div>
+    </dialog>
+    <script src="assets/codemirror.js"></script>
+    <script src="assets/stex.js"></script>
+    <script>
+      const sources = DEMO_SOURCES;
+      const $ = (id) => document.getElementById(id);
+      const cm = CodeMirror($("source"), {
+        mode: "stex",
+        lineNumbers: true,
+        lineWrapping: true,
+        readOnly: true,
+      });
+      const labels = Array.from(
+        document.querySelectorAll("[data-zh]"),
+        (el) => [el, el.textContent],
+      );
+      let zh = new URLSearchParams(location.search).get("lang") === "zh",
+        table = false,
+        page = 2;
+      function translate() {
+        document.documentElement.lang = zh ? "zh-CN" : "en";
+        for (const [el, en] of labels) el.textContent = zh ? el.dataset.zh : en;
+        $("back").href = zh ? "./?lang=zh" : "./";
+        $("guide").href =
+          "https://github.com/dhtm6188-dot/TopSight-LaTeX/blob/main/" +
+          (zh ? "使用说明.md" : "MAC.md");
+        $("prev").ariaLabel = zh ? "上一页" : "Previous slide";
+        $("next").ariaLabel = zh ? "下一页" : "Next slide";
+        $("locate").ariaLabel = zh ? "定位本页源码" : "Locate slide source";
+      }
+      function locate() {
+        const starts = Array.from(
+          cm.getValue().matchAll(/^\\begin\{frame\}/gm),
+        );
+        const line = cm.posFromIndex(starts[page - 1].index).line;
+        cm.operation(() => {
+          cm.eachLine((l) => {
+            if (l.bgClass) cm.removeLineClass(l, "background", "current");
+          });
+          cm.addLineClass(line, "background", "current");
+          cm.setCursor({ line, ch: 0 }, null, { scroll: false });
+        });
+        cm.scrollTo(0, cm.heightAtLine(line, "local") - 6);
+      }
+      function draw() {
+        const name = table ? "Table-Layout" : "Same-Mean-Different-Spread";
+        $("tex").href = "examples/" + name + ".tex";
+        $("pdf").href = "examples/" + name + ".pdf";
+        $("slide").src =
+          "slides/" +
+          (table && page === 2 ? "table" : "page") +
+          "-" +
+          page +
+          ".png";
+        $("slide").alt = "Same Mean, Different Spread · " + page;
+        $("count").textContent = page + " / 6";
+        $("prev").disabled = page === 1;
+        $("next").disabled = page === 6;
+        $("undo").hidden = !table;
+        $("status").textContent = table
+          ? zh
+            ? "第 2 页已改为表格，下载文件也已同步。"
+            : "Slide 2 and both downloads now use the table."
+          : "";
+        if (cm.getValue() !== sources[name]) cm.setValue(sources[name]);
+        locate();
+      }
+      $("language").onclick = () => {
+        zh = !zh;
+        history.replaceState(null, "", zh ? "?lang=zh" : location.pathname);
+        translate();
+        draw();
+      };
+      $("prev").onclick = () => {
+        if (page > 1) {
+          page--;
+          draw();
+        }
+      };
+      $("next").onclick = () => {
+        if (page < 6) {
+          page++;
+          draw();
+        }
+      };
+      $("locate").onclick = () => {
+        locate();
+        $("source").scrollIntoView({ block: "nearest" });
+      };
+      $("compare").onclick = () => $("review").showModal();
+      $("cancel").onclick = () => $("review").close();
+      function choose(on) {
+        $("review").close();
+        table = on;
+        page = 2;
+        draw();
+        $("locate").scrollIntoView({ block: "nearest" });
+      }
+      $("lists").onclick = $("undo").onclick = () => choose(false);
+      $("apply").onclick = () => choose(true);
+      translate();
+      draw();
+      new ResizeObserver(() => {
+        cm.refresh();
+        locate();
+      }).observe($("source"));
+    </script>
+  </body>
+</html>

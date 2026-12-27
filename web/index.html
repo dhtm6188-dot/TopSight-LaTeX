@@ -7,11 +7,34 @@
 <meta name="description" content="Design a reusable Beamer slide template. Export editable LaTeX or a portable AI skill. 支持中英文模板和 Skill 导出。">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23951d37'/%3E%3Cpath d='M6 7h20v4h-8v15h-4V11H6z' fill='white'/%3E%3C/svg%3E">
-<style>/* STYLES */</style>
+<style>/* STYLES */
+nav .demoNav, nav .macNav {
+  font-size: 13px;
+  padding: 7px 10px;
+  font-weight: 600;
+  border-radius: 7px;
+  text-decoration: none;
+  color: var(--red);
+}
+nav .demoNav { margin-left: 8px; background: #f9edef; }
+nav .demoNav:hover, nav .macNav:hover { background: #f3e1e5; }
+@media (max-width: 750px) {
+  nav .macNav { display:none; }
+  nav .demoNav { margin:0; padding:5px; font-size:12px; }
+}
+@media (max-width: 560px) {
+  nav {gap:4px}
+  nav .repo {display:none}
+}
+@media (max-width: 380px) {
+  nav .demoNav {font-size:11px; padding:4px;}
+}
+</style>
 </head>
 <body>
 <template id="ui">
-<header><nav><b class="brand">TopSight <em>LaTeX</em></b><span class="spacer"></span>
+<header><nav><b class="brand">TopSight <em>LaTeX</em></b><a class="demoNav" id="editorDemo" href="./editor.html" target="_blank" rel="noopener" data-zh="编辑器演示">Editor demo</a><span class="spacer"></span>
+<a class="macNav" href="https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/download/v0.5.0/TopSight-LaTeX-v0.5.0-Mac.zip" data-zh="下载 Mac 版 ↓">Get Mac app ↓</a>
 <a class="repo" href="https://github.com/dhtm6188-dot/TopSight-LaTeX" target="_blank" rel="noopener">GitHub ↗</a>
 <button id="language" class="link" data-zh="English">中文</button>
 <button id="export" class="primary" data-zh="导出模板" aria-haspopup="dialog">Export template</button></nav></header>

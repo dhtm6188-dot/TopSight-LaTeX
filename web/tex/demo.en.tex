@@ -1,0 +1,92 @@
+% BEGIN CONTENT | Replace all examples. The scores are fictional.
+\begin{frame}{Two groups with the same average}
+\begin{slidebody}
+\subhead{A classroom question}
+Both groups averaged 80 points on the same test. Which group had more consistent scores?
+\par\medskip
+\begin{tightitemize}
+\item Group A scored 78, 79, 80, 81 and 82.
+\item Group B scored 60, 70, 80, 90 and 100.
+\end{tightitemize}
+\medskip
+How far is each score from the group mean?
+\par\bigskip
+\source{Fictional scores for a classroom exercise.}
+\end{slidebody}
+\end{frame}
+
+\begin{frame}{Group A stays within two points of the mean}
+\begin{slidebody}
+Each dot represents one student. Both rows use the same scale.
+\begin{center}
+\begin{tikzpicture}[x=0.275cm,y=0.84cm,font=\small]
+  \foreach \row/\group in {2/A,1/B}{
+    \node[anchor=east] at (58,\row) {Group \group};
+    \draw[gray!35] (60,\row) -- (100,\row);
+  }
+  \draw[deepred,densely dashed] (80,0.5) -- (80,2.4);
+  \node[above,deepred] at (80,2.4) {Mean = 80};
+  \foreach \score in {78,79,80,81,82}
+    \fill[deepred] (\score,2) circle[radius=3pt];
+  \foreach \score in {60,70,80,90,100}
+    \fill[deepred] (\score,1) circle[radius=3pt];
+  \foreach \score in {60,70,80,90,100}
+    \node at (\score,0.25) {\score};
+\end{tikzpicture}
+\end{center}
+Group B extends 20 points in each direction, from 60 to 100.
+\end{slidebody}
+\end{frame}
+
+\begin{frame}{How do we measure the spread of all five scores?}
+\begin{slidebody}
+\subhead{Sample standard deviation}
+Subtract the mean from each score and square the differences. For Group A,
+\[
+  (-2)^2 + (-1)^2 + 0^2 + 1^2 + 2^2 = 10.
+\]
+Divide the sum by $n-1$ and take the square root to get back to points.
+\[
+  s = \sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}
+  \qquad s_A = \sqrt{\frac{10}{4}} \approx 1.58\ \text{points}.
+\]
+\eqnote{Here $x_i$ is one score, $\bar{x}=80$ is the mean and $n=5$ is the sample size.}
+\end{slidebody}
+\end{frame}
+
+\begin{frame}{Group B has ten times the standard deviation}
+\begin{slidebody}
+Group B's deviations from 80 are $-20$, $-10$, $0$, $10$ and $20$ points. Each is ten times the corresponding deviation in Group A.
+\begin{center}
+\begin{tabular*}{0.92\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Group & Mean & Sum of squared deviations & Sample SD \\
+\midrule
+A & 80 & 10 & 1.58 \\
+B & 80 & 1,000 & 15.81 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+The sum of squared deviations is 100 times as large for Group B. Taking the square root reduces that factor to 10.
+\end{slidebody}
+\end{frame}
+
+\begin{frame}{Which group has more students who pass?}
+\begin{slidebody}
+The answer depends on the passing score. A score at the cutoff counts as a pass.
+\begin{center}
+\begin{tabular*}{0.82\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Passing score & Group A & Group B \\
+\midrule
+75 or higher & \hl{5 of 5} & 3 of 5 \\
+85 or higher & 0 of 5 & \hl{2 of 5} \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subhead{What to report}
+Both groups averaged 80, but their scores differed in spread. To compare pass rates, we also need to know the cutoff.
+\end{slidebody}
+\end{frame}
+% END CONTENT
+\end{document}

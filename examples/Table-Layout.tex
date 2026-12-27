@@ -1,0 +1,262 @@
+% !TEX program = xelatex
+% TopSight LaTeX | Run XeLaTeX twice.
+\documentclass[10pt,t,aspectratio=169]{beamer}
+
+% ---------------- Packages ----------------
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[fontset=none]{ctex}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{adjustbox}
+\usepackage{hyperref}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+\graphicspath{{figure/}}
+
+% TopSight / Folio
+\usefonttheme{professionalfonts}
+\setCJKmainfont[AutoFakeBold=2.5]{FandolSong-Regular.otf}
+\setmainfont[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]{texgyrepagella-regular.otf}
+\setCJKsansfont[AutoFakeBold=2.5]{FandolSong-Regular.otf}
+\setsansfont[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]{texgyrepagella-regular.otf}
+
+% ---------------- Colors ----------------
+\definecolor{textred}{RGB}{135,63,48}
+\definecolor{deepred}{RGB}{135,63,48}
+\definecolor{darkred}{RGB}{96,45,34}
+\definecolor{ink}{RGB}{20,20,20}
+\definecolor{warmgray}{RGB}{92,88,84}
+\definecolor{linegray}{RGB}{208,208,208}
+\definecolor{footgray}{RGB}{228,228,228}
+\definecolor{gold}{RGB}{180,130,40}
+
+\setbeamercolor{palette primary}{fg=white,bg=deepred}
+\setbeamercolor{title separator}{fg=textred}
+\setbeamercolor{progress bar}{fg=deepred,bg=linegray}
+\setbeamercolor{progress bar in section page}{fg=textred,bg=linegray}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=deepred}
+\setbeamercolor{alerted text}{fg=deepred}
+\setbeamercolor{title}{fg=ink,bg=white}
+
+% ---------------- Layout ----------------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamerfont{normal text}{size=\fontsize{10}{14.5}\selectfont}
+\setbeamerfont{frametitle}{size=\fontsize{13}{18.85}\selectfont,series=\mdseries}
+\setbeamertemplate{itemize item}{\color{deepred}$\bullet$}
+\setbeamertemplate{itemize subitem}{\color{textred}$\circ$}
+\setlength{\tabcolsep}{3pt}
+\linespread{1}
+
+\newcommand{\TSleft}{9mm}\newcommand{\TSright}{9mm}
+% TopSight original layout primitives. Measurements use a 160 x 90 mm page.
+\newcommand{\footerleft}{}
+\newcommand{\footermid}{}
+\newcommand{\TSnum}{\ifnum\value{framenumber}<10 0\fi\insertframenumber}
+\newcommand{\TSpage}{\TSnum\,/\,\inserttotalframenumber}
+\newcommand{\TSsmall}{\fontsize{7}{8.4}\selectfont}
+\newcommand{\TShead}{\usebeamerfont{frametitle}\bfseries\strut\insertframetitle\strut\par}
+\newcommand{\TSart}{}
+\newcommand{\TSheader}{\TShead}
+\newcommand{\TSfoot}{\footerleft\enspace/\enspace\footermid\hfill\TSpage}
+\newcommand{\TScover}{}
+\colorlet{tsbase}{white}
+\colorlet{tstone}{ink}
+\colorlet{tsmute}{warmgray}
+\colorlet{tsaccent}{deepred}
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (160,90);
+    \clip (0,0) rectangle (160,90);
+    \fill[tsbase] (0,0) rectangle (160,90);
+    \TSart
+  \end{tikzpicture}%
+}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \hbox to \dimexpr\paperwidth-\TSleft-\TSright\relax{%
+  \begin{minipage}{\dimexpr\paperwidth-\TSleft-\TSright\relax}
+    \color{tstone}\raggedright\TSheader%
+    \ifx\insertframesubtitle\empty\else{\small\insertframesubtitle\par}\fi%
+  \end{minipage}}%
+}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hskip\TSleft{\TSsmall\color{tsmute}\TSfoot}\hskip\TSright}\vskip2.8mm%
+}
+\setbeamercolor{normal text}{fg=tstone,bg=}
+\setbeamercolor{structure}{fg=tsaccent}
+\setbeamercolor{alerted text}{fg=tsaccent}
+\setbeamertemplate{itemize item}{{\color{tsaccent}\raisebox{.17ex}{\rule{.42em}{.42em}}}}
+
+% Folio: running head, serif display line, warm paper.
+\definecolor{tsbase}{HTML}{FBF8F0}
+\renewcommand{\TSheader}{%
+  \vspace*{3mm}%
+  {\TSsmall\color{tsaccent}\footerleft\hfill\footermid\par}%
+  \vskip1.2mm{\color{tsaccent}\hrule height .45pt}\vskip2.3mm%
+  {\usebeamerfont{frametitle}\rmfamily\bfseries\strut\insertframetitle\strut\par}%
+}
+\renewcommand{\TSfoot}{\hfill\color{tsaccent}\rule[.4ex]{6mm}{.35pt}\quad\TSnum\quad\rule[.4ex]{6mm}{.35pt}\hfill}
+\renewcommand{\TSart}{\draw[deepred!25!tsbase,line width=.3pt] (0,2) -- (160,2);}
+\renewcommand{\TScover}{\rmfamily}
+
+% ---------------- Reusable commands ----------------
+\newenvironment{tightitemize}{%
+  \begin{itemize}
+  \fontsize{10}{14.5}\selectfont
+  \setlength{\itemsep}{0.12em}
+  \setlength{\parskip}{0pt}
+}{\end{itemize}}
+
+\newcommand{\hl}[1]{\textcolor{tsaccent}{#1}}
+\newcommand{\subhead}[1]{\par\vspace{0.25em}{\fontsize{10}{14.5}\selectfont\color{tsaccent}\bfseries #1}\par\vspace{0.08em}}
+\newcommand{\smallgray}[1]{{\fontsize{10}{14.5}\selectfont\color{tstone}#1}}
+\newcommand{\fig}[2][]{\includegraphics[#1]{#2}}
+\newcommand{\source}[1]{{\vspace{0.08em}\fontsize{6.5}{8}\selectfont\color{tsmute}Source: #1\par}}
+\newcommand{\eqnote}[1]{\vspace{-0.10em}{\fontsize{10}{14.5}\selectfont\color{tstone}#1\par\vspace{0.34em}}}
+\newcommand{\formulanote}[1]{{\fontsize{10}{14.5}\selectfont\hspace{2em}#1\par\vspace{0.12em}}}
+
+\newenvironment{slidebody}{%
+  \par
+  \fontsize{10}{14.5}\selectfont
+  \setlength{\abovedisplayskip}{0.30em}%
+  \setlength{\belowdisplayskip}{0.30em}%
+  \setlength{\abovedisplayshortskip}{0.18em}%
+  \setlength{\belowdisplayshortskip}{0.18em}%
+}{\par}
+
+% Typography and vertical content insets
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{10}{14.5}\selectfont}
+\addtobeamertemplate{frametitle}{}{\vspace*{4mm}}
+\addtobeamertemplate{footline}{\vskip4mm}{}
+\setbeamercolor{tsband}{fg=white,bg=deepred}
+\date{}
+% END STYLE
+% METADATA
+\title{Same Mean, Different Spread}
+\subtitle{What the average hides about test scores}
+\author{TopSight LaTeX}
+\institute{Introductory statistics}
+\renewcommand{\footerleft}{Statistics}
+\renewcommand{\footermid}{Test scores}
+% LOCKED COVER
+\setbeamertemplate{title page}{%
+\noindent\begin{minipage}{\linewidth}
+\raggedright
+\TScover
+{\fontsize{20}{29}\selectfont\bfseries\inserttitle\par}
+\vspace*{5mm}
+{\fontsize{12}{17.4}\selectfont\insertsubtitle\par}
+\vspace*{5mm}
+{\color{tsaccent}\rule{1\linewidth}{0.7pt}\par}
+\vspace*{5mm}
+{\fontsize{10}{14.5}\selectfont\insertauthor\par\insertinstitute\par}
+\end{minipage}%
+}
+\begin{document}
+\begin{frame}[plain,t]
+\vspace*{13mm}
+\titlepage
+\end{frame}
+
+% BEGIN CONTENT | Replace all examples. The scores are fictional.
+\begin{frame}{Two groups with the same average}
+\begin{slidebody}
+\subhead{Both averages are 80. Which group is more consistent?}
+\begin{center}
+\begin{tabular*}{0.87\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Group & Scores & Range \\
+\midrule
+A & 78, 79, 80, 81, 82 & 4 \\
+B & 60, 70, 80, 90, 100 & 40 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\medskip
+How far is each score from the group mean?
+\par\bigskip
+\source{Fictional scores for a classroom exercise.}
+\end{slidebody}
+\end{frame}
+
+\begin{frame}{Group A stays within two points of the mean}
+\begin{slidebody}
+Each dot represents one student. Both rows use the same scale.
+\begin{center}
+\begin{tikzpicture}[x=0.275cm,y=0.84cm,font=\small]
+  \foreach \row/\group in {2/A,1/B}{
+    \node[anchor=east] at (58,\row) {Group \group};
+    \draw[gray!35] (60,\row) -- (100,\row);
+  }
+  \draw[deepred,densely dashed] (80,0.5) -- (80,2.4);
+  \node[above,deepred] at (80,2.4) {Mean = 80};
+  \foreach \score in {78,79,80,81,82}
+    \fill[deepred] (\score,2) circle[radius=3pt];
+  \foreach \score in {60,70,80,90,100}
+    \fill[deepred] (\score,1) circle[radius=3pt];
+  \foreach \score in {60,70,80,90,100}
+    \node at (\score,0.25) {\score};
+\end{tikzpicture}
+\end{center}
+Group B extends 20 points in each direction, from 60 to 100.
+\end{slidebody}
+\end{frame}
+
+\begin{frame}{How do we measure the spread of all five scores?}
+\begin{slidebody}
+\subhead{Sample standard deviation}
+Subtract the mean from each score and square the differences. For Group A,
+\[
+  (-2)^2 + (-1)^2 + 0^2 + 1^2 + 2^2 = 10.
+\]
+Divide the sum by $n-1$ and take the square root to get back to points.
+\[
+  s = \sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}
+  \qquad s_A = \sqrt{\frac{10}{4}} \approx 1.58\ \text{points}.
+\]
+\eqnote{Here $x_i$ is one score, $\bar{x}=80$ is the mean and $n=5$ is the sample size.}
+\end{slidebody}
+\end{frame}
+
+\begin{frame}{Group B has ten times the standard deviation}
+\begin{slidebody}
+Group B's deviations from 80 are $-20$, $-10$, $0$, $10$ and $20$ points. Each is ten times the corresponding deviation in Group A.
+\begin{center}
+\begin{tabular*}{0.92\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Group & Mean & Sum of squared deviations & Sample SD \\
+\midrule
+A & 80 & 10 & 1.58 \\
+B & 80 & 1,000 & 15.81 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+The sum of squared deviations is 100 times as large for Group B. Taking the square root reduces that factor to 10.
+\end{slidebody}
+\end{frame}
+
+\begin{frame}{Which group has more students who pass?}
+\begin{slidebody}
+The answer depends on the passing score. A score at the cutoff counts as a pass.
+\begin{center}
+\begin{tabular*}{0.82\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Passing score & Group A & Group B \\
+\midrule
+75 or higher & \hl{5 of 5} & 3 of 5 \\
+85 or higher & 0 of 5 & \hl{2 of 5} \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subhead{What to report}
+Both groups averaged 80, but their scores differed in spread. To compare pass rates, we also need to know the cutoff.
+\end{slidebody}
+\end{frame}
+% END CONTENT
+\end{document}

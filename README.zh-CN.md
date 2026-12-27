@@ -1,8 +1,31 @@
-# TopSight LaTeX · 顶见 Beamer 模板工坊
+# TopSight LaTeX · 顶见模板工坊与编辑器
 
-**[打开中文版](https://dhtm6188-dot.github.io/TopSight-LaTeX/?lang=zh)** · [English](README.md) · [下载离线版](https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/latest/download/TopSight-LaTeX.html) · [AGPL-3.0-only](LICENSE)
+[打开模板工坊](https://dhtm6188-dot.github.io/TopSight-LaTeX/?lang=zh) · **[体验编辑器](https://dhtm6188-dot.github.io/TopSight-LaTeX/editor.html?lang=zh)** · [下载 Mac 版](https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/download/v0.5.0/TopSight-LaTeX-v0.5.0-Mac.zip) · [English](README.md)
 
-为下一次组会、课堂或答辩设计一套自己的 LaTeX 汇报模板。在浏览器里试选 **16 款版式**，看看公式、表格和正文的排版效果，再交给自己的 AI 做汇报，或者下载源码继续编辑。无需注册、填写 API Key 或上传论文。
+在浏览器里设计 Beamer 汇报模板，在 Mac 上对照 PDF 修改源码、拖动图文，也可以让自己配置的视觉模型查看排版并修复编译错误。
+
+[![Mac 版编辑器，左侧源码、中间 PDF、右侧 AI 助手](docs/editor-zh.png)](https://dhtm6188-dot.github.io/TopSight-LaTeX/editor.html?lang=zh)
+
+## 网页直接体验
+
+- [模板工坊](https://dhtm6188-dot.github.io/TopSight-LaTeX/?lang=zh)提供 16 款版式、学校配色和实时预览，可以导出 TeX、AI 提示词和 Skill，也有[离线单文件版](https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/latest/download/TopSight-LaTeX.html)。
+- [编辑器演示](https://dhtm6188-dot.github.io/TopSight-LaTeX/editor.html?lang=zh)支持翻页、对照源码、对比列表与表格。点击幻灯片可以找到对应的源码段落，下载的 PDF 和 TeX 会跟随版式切换。演示使用已编译的样例和预设改动，无需账户、密钥或上传文件。
+
+六页全英文示例 **Same Mean, Different Spread** 用两组虚构成绩讲解样本标准差。[查看 PDF](examples/Same-Mean-Different-Spread.pdf) · [阅读 LaTeX 源码](examples/Same-Mean-Different-Spread.tex) · [下载可编辑工程](examples/Same-Mean-Different-Spread.zip)
+
+## 在 Mac 上编辑自己的汇报
+
+1. 在 macOS 上安装 Python 3.9+ 和 MacTeX。[下载 v0.5.0](https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/download/v0.5.0/TopSight-LaTeX-v0.5.0-Mac.zip)，解压后双击 **Open English Demo.command** 体验英文示例，或双击 **启动 TopSight LaTeX.command** 打开工坊。默认英文，可点 **Chinese** 切换到中文。[使用说明](使用说明.md)
+2. 从工坊进入编辑器，或打开可信的 .tex 文件和 ZIP 工程。用 XeLaTeX 本机编译，点击 PDF 定位源码，用「拖动编辑」调整支持的元素。宽屏打开助手时，源码、PDF、助手默认约为 1∶2∶1。拖动分隔线调节宽度，双击复位。
+3. 在「AI 助手 → API 设置」配置自己的视觉模型和密钥。助手可以看图改稿、尝试修复编译错误并复查。对比改动后自行决定是否应用。「试用本地演示」使用预设改动，无需密钥。
+
+![Mac 版编辑器对比修改前后的真实编译结果](docs/compare-zh.png)
+
+编译在本机完成。调用模型时，指令、相关源码、诊断摘要、近期对话及勾选的整页 PDF 图像会发送至所选服务。每轮修改最多调用四次，可能产生费用。请确认有权分享相关内容。
+
+直接从仓库运行 Mac 版时，先用 Node.js 22+ 执行 node build-mac.cjs，再启动本机程序。GitHub Pages 提供静态网页。实时编译、拖动编辑和自配 API 功能在 Mac 版运行。
+
+## Beamer 模板工坊
 
 [默认入口](https://dhtm6188-dot.github.io/TopSight-LaTeX/)使用英文，点击右上角「中文」即可切换。打开后首先显示「排版」面板和「书页」版式的正文预览。
 

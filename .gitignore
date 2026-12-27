@@ -12,3 +12,6 @@ __pycache__/
 *.toc
 /node_modules/
 /site-build/
+/studio.html
+!/examples/*.pdf
+!/examples/*.zip

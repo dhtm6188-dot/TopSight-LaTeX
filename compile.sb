@@ -1,0 +1,17 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-read-data
+ (require-all
+  (vnode-type REGULAR-FILE)
+  (require-not (subpath (param "BUILD")))
+  (require-not (subpath "/usr"))
+  (require-not (subpath "/System"))
+  (require-not (subpath "/private/var/db/dyld"))
+  (require-not (subpath "/Library/Apple"))
+  (require-not (subpath "/Library/TeX"))
+  (require-not (subpath "/Library/Fonts"))
+  (require-not (subpath "/private/etc/fonts"))
+  (require-not (subpath "/private/var/db/timezone"))))
+(deny file-write* (require-all (require-not (subpath (param "BUILD"))) (require-not (literal "/dev/null"))))
+(deny process-exec (require-all (require-not (subpath "/usr/local/texlive")) (require-not (literal "/bin/sh")) (require-not (literal "/bin/bash"))))

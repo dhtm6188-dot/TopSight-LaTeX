@@ -49,6 +49,9 @@ function mount(settings, slot = 1, panel = 0) {
       .querySelectorAll("#app [data-hint]")
       .forEach((el) => (el.placeholder = el.dataset.hint));
   }
+  $("editorDemo").href =
+    (location.protocol === "file:" ? "https://dhtm6188-dot.github.io/TopSight-LaTeX/" : "./") +
+    "editor.html" + (cn ? "?lang=zh" : "");
   $("language").onclick = () => {
     const ui = cn ? "en" : "zh",
       v = { ...state, ui };

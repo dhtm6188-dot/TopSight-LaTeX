@@ -1,0 +1,41 @@
+<div id="aiPane" hidden aria-label="AI assistant">
+ <div class="aiTop">
+  <strong><span class="spark" data-icon="spark"></span><span data-t="AI assistant|AI 助手"></span></strong>
+  <span class="spacer"></span><button id="aiSettings" data-icon="gear" data-t="API settings|API 设置"></button>
+  <button id="aiClose" class="icon" data-icon="x" data-tip="Close assistant|收起助手"></button>
+ </div>
+ <div id="aiHistory" aria-live="polite">
+  <div id="aiWelcome">
+   <span class="aiSeal" data-icon="spark"></span>
+   <h3 data-t="What would you like to change?|这页想怎么改？"></h3>
+   <p data-t="I can check the rendered PDF, edit a copy and compile it. Review the result before applying.|我会查看实际 PDF，在副本里改源码、编译并复查。你确认后再应用。"></p>
+   <div class="aiChips">
+    <button id="aiImprove" data-icon="layout" data-t="Improve this slide’s layout|优化本页排版"></button>
+    <button id="aiShorten" data-icon="text" data-t="Make the text more concise|精简文字，保留核心结论"></button>
+    <button id="aiFix" data-icon="wrench" data-t="Fix a compilation error|修复编译错误"></button>
+   </div>
+   <button class="link" id="aiDemo" data-t="Try a local demo · no AI calls|试用本地演示 · 不调用 AI"></button>
+  </div>
+  <div id="aiMessages"></div>
+  <div id="aiSteps" hidden></div>
+  <div id="aiProposal" hidden>
+   <div class="aiFlex"><b id="proposalTitle"></b><span class="spacer"></span><button id="aiCompare" class="link" data-t="Compare|放大对比"></button></div>
+   <button id="aiAfter"><img alt="PDF" id="aiThumb"></button>
+   <p id="aiVerdict"></p>
+   <details id="aiDiff"><summary id="aiDiffTitle"></summary><div id="aiDiffBody"></div></details>
+   <div class="aiFlex"><button id="aiReject" data-t="Discard|放弃"></button><button class="primary" id="aiApply" data-t="Apply changes|应用修改"></button></div>
+  </div>
+ </div>
+ <div id="aiBottom">
+  <div class="aiFlex infoRow"><button id="aiModel" class="link"></button><span class="spacer"></span><button id="aiClear" data-t="Clear chat|清空对话"></button></div>
+  <div id="aiComposer">
+   <div class="aiFlex aiOpts">
+    <select id="aiScope" aria-label="Source scope"><option value="page" data-t="Current page|当前页"></option><option value="selection" data-t="Selection|选中源码"></option><option value="file" data-t="Current file|当前文件"></option></select>
+    <div class="seg" id="aiModes"><button id="aiEdit" class="on" data-t="Edit|修改"></button><button id="aiAsk" data-t="Ask|只问"></button></div>
+   </div>
+   <textarea id="aiPrompt" rows="3" maxlength="3000" aria-label="Your request"></textarea>
+   <div class="aiFlex"><label class="check"><input type="checkbox" id="aiVision" checked><span id="aiVisionText"></span></label><span class="spacer"></span><button id="aiSend" class="primary"></button></div>
+  </div>
+  <p id="aiDisclosure"></p>
+ </div>
+</div>

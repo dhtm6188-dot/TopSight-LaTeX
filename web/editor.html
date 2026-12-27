@@ -1,0 +1,71 @@
+<div id="workspace" hidden>
+ <div class="ed-toolbar">
+   <button id="filesToggle" class="icon" data-icon="folder" data-tip="Project files|项目文件"></button>
+   <div class="ed-file"><span class="tex-badge">T<sub>E</sub>X</span><button id="filename"></button><span id="dirtyDot"></span></div>
+   <div class="ed-actions">
+    <button id="undo" class="icon" data-icon="undo" data-tip="Undo|撤销"></button>
+    <button id="redo" class="icon" data-icon="redo" data-tip="Redo|重做"></button>
+    <button id="find" class="icon" data-icon="search" data-tip="Find in source|在源码中查找"></button>
+    <button id="addFrame" data-icon="add" data-t="Add slide|插入页面"></button>
+   </div>
+   <span class="spacer"></span>
+   <button id="aiToggle" data-t="AI assistant|AI 助手" data-icon="spark" aria-controls="aiPane" aria-pressed="false"></button>
+   <label class="ed-auto"><input id="autoBuild" type="checkbox" checked><span data-t="Auto|自动编译"></span></label>
+   <button class="primary" id="compile" data-icon="play" data-t="Compile|编译" data-tip="Compile (⌘/Ctrl + Enter)|编译 (⌘/Ctrl + Enter)"></button>
+ </div>
+ <div id="edRegion"><div id="edBody">
+  <div id="sourcePane"><div id="cm"></div>
+   <div id="issue" hidden><div class="issueInfo"><b id="issueTitle"></b><span id="issueText"></span></div>
+    <button class="link" id="aiRepair" data-t="AI fix|AI 修复"></button>
+    <button class="link" id="goLine" data-t="Go to line|定位"></button>
+    <button id="closeIssue" class="icon" data-icon="x" data-tip="Dismiss|关闭"></button>
+   </div>
+   <div class="ed-status"><span id="cursor"></span><span class="spacer"></span><span id="saveStatus" aria-live="polite"></span></div>
+  </div>
+  <div id="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize"></div>
+  <div id="pdfPane">
+   <div class="pdfTools">
+    <span class="pdfTag">PDF</span>
+    <button id="prevPage" class="icon" data-icon="left" data-tip="Previous page|上一页"></button>
+    <input type="number" id="pageNum" min="1" value="1" aria-label="Page">
+    <span id="pageTotal">/ —</span>
+    <button id="nextPage" class="icon" data-icon="right" data-tip="Next page|下一页"></button>
+    <span class="spacer"></span>
+    <button id="visualToggle" aria-pressed="false" data-tip="Show move handles|显示可拖动区域" data-t="Move|拖动编辑" data-icon="move"></button>
+    <button id="zoomOut" class="icon" data-icon="minus" data-tip="Zoom out|缩小"></button>
+    <button id="fit" data-tip="Fit width|适合宽度">100%</button>
+    <button id="zoomIn" class="icon" data-icon="add" data-tip="Zoom in|放大"></button>
+    <button id="expand" class="icon" data-icon="expand" data-tip="Toggle wide preview|展开或收起预览"></button>
+   </div>
+   <div id="visualStrip" hidden>
+    <strong id="kindName"></strong><span id="offset"></span><span class="spacer"></span>
+    <button id="editLabel" data-t="Text|改文字"></button>
+    <button id="smaller" data-tip="Smaller type|缩小字号">A−</button>
+    <button id="larger" data-tip="Larger type|放大字号">A+</button>
+    <button id="resetMove" data-t="Reset|复位"></button>
+    <button id="deselect" data-tip="Deselect|取消选择">×</button>
+   </div>
+   <div id="viewport"><div id="pageStage"><canvas id="pdfPage" hidden></canvas><div id="targets"></div><div id="dragGhost" hidden><canvas></canvas><span></span></div></div><div id="emptyPDF"><span data-icon="document"></span><b id="emptyTitle"></b><p id="emptyDetail"></p></div></div>
+   <div class="ed-status"><i id="buildDot"></i><span id="buildStatus" role="status"></span><span class="spacer"></span><span id="mapStatus" aria-live="polite"></span></div>
+  </div>
+  <div id="filePane" hidden>
+   <div class="ed-row"><strong data-t="Project files|项目文件"></strong><span class="spacer"></span><button id="closeFiles" class="icon" data-icon="x" data-tip="Close|关闭"></button></div>
+   <div id="fileList"></div>
+   <label><span data-t="Main document|主文件"></span><select id="rootFile"></select></label>
+   <div class="ed-row"><button id="newFile" data-icon="add" data-t="New file|新文件"></button><button id="addFiles" data-icon="upload" data-t="Add files|添加文件"></button></div>
+   <small data-t="Add images, bibliography or TeX sources. Export ZIP to keep every file.|可添加图片、参考文献和源码。导出 ZIP 可保留全部文件。"></small>
+  </div>
+ </div>
+ <!-- ASSISTANT --></div>
+ <input type="file" id="inputProject" accept=".tex,.zip" hidden>
+ <input type="file" id="inputFiles" multiple hidden>
+</div>
+<dialog id="edDialog"><div class="ed-row"><h2 id="dialogTitle"></h2><span class="spacer"></span><button id="dismiss" class="icon" data-icon="x" data-tip="Close|关闭"></button></div><div id="edOptions"></div></dialog>
+<div id="edNote" role="status" hidden></div>
+
+<dialog id="editDialog">
+ <form id="labelForm">
+  <label><span id="editTitle"></span><textarea id="labelText" rows="4" required maxlength="4000"></textarea></label>
+  <div class="ed-row"><span class="spacer"></span><button type="button" id="cancelText" data-t="Cancel|取消"></button><button class="primary" id="submitText" data-t="Apply|应用"></button></div>
+ </form>
+</dialog>

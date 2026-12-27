@@ -1,0 +1,780 @@
+:root {
+  --sheet: #f2f3f5;
+  --stroke: #e2e3e7;
+  --muted: #6b707a;
+}
+#workNav,
+#fileNav,
+.ed-row,
+.ed-toolbar,
+.ed-actions,
+.ed-status,
+.pdfTools,
+.ed-file,
+.ed-auto,
+#issue,
+.ed-menuItem,
+.projectLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#workNav {
+  margin-left: 15px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+  gap: 4px;
+}
+#workNav button,
+#fileNav button,
+#workspace button,
+.icon,
+#edDialog button {
+  font:
+    550 13px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    sans-serif;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+#workNav button {
+  border: none;
+  font-size: 14px;
+  padding: 8px 13px;
+  color: #606370;
+  background: none;
+}
+#workNav button.on,
+#workNav button:hover {
+  color: var(--red);
+  background: #f9edef;
+}
+#fileNav button:not(.primary),
+#workspace button:not(.primary),
+.icon {
+  border: none;
+  background: transparent;
+}
+#workspace button:not(.primary):hover,
+#fileNav button:not(.primary):hover,
+.icon:hover {
+  background: #f2f1f3;
+  color: var(--red);
+}
+#workspace button:disabled,
+#fileNav button:disabled,
+#edDialog button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+#fileNav {
+  gap: 4px;
+}
+#fileNav button {
+  padding: 8px 11px;
+}
+#workNav svg,
+#fileNav svg,
+#workspace svg,
+#edDialog svg,
+nav .toEditor svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+nav .toEditor {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+nav {
+  max-width: 1500px;
+}
+#workName {
+  max-width: clamp(120px, 22vw, 420px);
+  text-overflow: ellipsis;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  min-width: 0;
+  width: 23vw;
+  color: #383941;
+  font-size: 14px;
+  font-weight: 550;
+  background: #fafafa;
+}
+#workName:hover {
+  border-color: #e1e1e3;
+}
+#workName:focus {
+  background: #fff;
+}
+body.in-editor {
+  overflow: hidden;
+  background: white;
+}
+body.in-editor #app main,
+body.in-editor #app footer,
+body.in-editor .repo,
+body.in-editor #app #export,
+body.in-editor .toEditor,
+body:not(.in-editor) #fileNav,
+body:not(.in-editor) #workName {
+  display: none !important;
+}
+.in-editor nav {
+  width: 100%;
+  max-width: none;
+  padding: 0 18px;
+  height: 60px;
+}
+#workspace {
+  height: calc(100dvh - 61px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #262833;
+}
+#workspace button.icon,
+.icon {
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+.ed-toolbar {
+  border-bottom: 1px solid var(--stroke);
+  height: 47px;
+  padding: 0 16px;
+  flex: none;
+  gap: 12px;
+}
+.ed-file {
+  gap: 4px;
+  min-width: 0;
+  max-width: 27vw;
+}
+#workspace #filename {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 5px;
+}
+.tex-badge {
+  font: 700 11px Georgia;
+  color: #861831;
+  background: #fcf0f1;
+  padding: 3px 5px;
+  line-height: 14px;
+  border-radius: 5px;
+}
+.ed-actions {
+  gap: 3px;
+  border-left: 1px solid var(--stroke);
+  padding-left: 12px;
+}
+.ed-auto {
+  cursor: pointer;
+  gap: 5px;
+  flex-direction: row;
+  color: #555a65;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ed-auto input {
+  margin: 0;
+}
+#workspace #compile {
+  min-height: 32px;
+  padding: 6px 15px;
+}
+#compile svg {
+  width: 14px;
+  height: 14px;
+}
+#edBody {
+  --fraction: var(--paired-split, 50%);
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, var(--fraction)) 6px minmax(0, 1fr);
+  position: relative;
+}
+#divider {
+  background: var(--sheet);
+  cursor: col-resize;
+  touch-action: none;
+  border-inline: 1px solid var(--stroke);
+  display: grid;
+  place-items: center;
+}
+#divider:after {
+  content: "";
+  width: 2px;
+  height: 36px;
+  background: #b8bbc2;
+  border-radius: 4px;
+}
+#divider:hover,
+#divider.dragging {
+  background: #e5bcc5;
+}
+#sourcePane,
+#pdfPane,
+#filePane {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+}
+#pdfPane {
+  background: var(--sheet);
+}
+#cm {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+#cm .CodeMirror {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  font:
+    14px/1.7 "SFMono-Regular",
+    Menlo,
+    Consolas,
+    "PingFang SC",
+    monospace;
+  color: #222c3d;
+  font-variant-ligatures: none;
+}
+#cm .CodeMirror-lines {
+  padding: 15px 0 64px;
+}
+#cm .CodeMirror pre.CodeMirror-line,
+#cm .CodeMirror pre.CodeMirror-line-like {
+  padding-inline: 12px 18px;
+}
+#cm .CodeMirror-gutters {
+  background: #fbfbfc;
+  border-right: 1px solid #ececef;
+}
+#cm .CodeMirror-linenumber {
+  padding-inline: 10px;
+  color: #999fa8;
+  font-size: 12px;
+}
+#cm .cm-tag,
+#cm .cm-keyword {
+  color: #8f2043;
+}
+#cm .cm-atom,
+#cm .cm-number {
+  color: #3454a1;
+}
+#cm .cm-bracket {
+  color: #7a6599;
+}
+#cm .cm-comment {
+  color: #708379;
+}
+#cm .cm-string,
+#cm .cm-string-2 {
+  color: #136866;
+}
+#cm .CodeMirror-activeline-background {
+  background: #faf3f4;
+}
+#cm .CodeMirror-selected {
+  background: #e0e9fd;
+}
+#cm .CodeMirror-dialog {
+  padding: 8px 12px;
+  font-family: inherit;
+}
+#cm .CodeMirror-dialog input {
+  display: inline-block;
+  width: 44%;
+  padding: 4px;
+  margin: 0;
+}
+.ed-status {
+  background: #fff;
+  height: 30px;
+  flex: none;
+  border-top: 1px solid var(--stroke);
+  font-size: 11px;
+  color: var(--muted);
+  padding: 0 14px;
+}
+#buildStatus,
+#saveStatus {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#buildDot,
+#dirtyDot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: #b9bdc6;
+  border-radius: 50%;
+  flex: none;
+}
+#buildDot[data-state="ok"] {
+  background: #21855f;
+}
+#buildDot[data-state="error"] {
+  background: #b22540;
+}
+#buildDot[data-state="busy"],
+#dirtyDot {
+  background: #c98716;
+}
+#buildDot[data-state="busy"] {
+  animation: breathe 1s alternate infinite;
+}
+@keyframes breathe {
+  to {
+    opacity: 0.32;
+  }
+}
+.pdfTools {
+  border-bottom: 1px solid var(--stroke);
+  background: #fff;
+  padding-inline: 12px;
+  gap: 4px;
+  height: 43px;
+  flex: none;
+}
+.pdfTag {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  margin-inline: 4px 12px;
+}
+#workspace #pageNum {
+  width: 44px;
+  text-align: center;
+  font-size: 12px;
+  background: #f7f8fa;
+  margin: 0;
+  padding: 4px 2px;
+  border: 1px solid #e8e9eb;
+  appearance: textfield;
+}
+#pageNum::-webkit-inner-spin-button {
+  display: none;
+}
+#pageTotal {
+  font-size: 12px;
+  color: var(--muted);
+}
+#workspace #fit {
+  font-size: 12px;
+  padding: 4px;
+  min-width: 52px;
+}
+#viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  padding: 22px 18px;
+  display: flex;
+}
+#pdfPage {
+  display: block;
+  flex: none;
+  margin: auto;
+  box-shadow:
+    0 2px 9px #26273616,
+    0 0 0 1px #292a3512;
+  background: white;
+}
+#emptyPDF {
+  margin: auto;
+  text-align: center;
+  padding: 25px;
+  max-width: 350px;
+}
+#emptyPDF span {
+  display: block;
+  color: #9c8290;
+}
+#emptyPDF span svg {
+  width: 40px;
+  height: 40px;
+  margin: 0 0 8px;
+}
+#emptyPDF p {
+  margin-top: 7px;
+  line-height: 1.6;
+}
+#issue {
+  padding: 12px 13px;
+  background: #fff4f4;
+  border-top: 1px solid #f3d9dc;
+}
+.issueInfo {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  color: #822136;
+  overflow-wrap: anywhere;
+}
+#issueText {
+  white-space: pre-wrap;
+  max-height: 92px;
+  overflow: auto;
+}
+#issue.warn {
+  background: #fff9eb;
+  border-color: #f1e1ba;
+}
+.warn .issueInfo {
+  color: #815709;
+}
+#filePane {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 8;
+  background: white;
+  width: min(350px, 95vw);
+  border-right: 1px solid var(--stroke);
+  box-shadow: 4px 0 24px #25202010;
+  padding: 16px;
+  gap: 12px;
+}
+#fileList {
+  flex: 1;
+  overflow: auto;
+}
+.projectLine {
+  gap: 3px;
+  margin-bottom: 3px;
+}
+#workspace .projectLine button:first-child {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  font-weight: 450;
+}
+#workspace .projectLine.current button:first-child {
+  background: #faeef1;
+  color: var(--red);
+  font-weight: 600;
+}
+#workspace #filePane .ed-row button:not(.icon) {
+  background: #f6f6f7;
+  flex: 1;
+}
+#edDialog {
+  padding: 22px;
+  max-height: 85dvh;
+  width: min(490px, 94vw);
+  box-shadow: 0 20px 55px #32324342;
+  color: #282933;
+}
+#edDialog .ed-row {
+  margin-bottom: 12px;
+}
+#edOptions {
+  display: grid;
+  gap: 8px;
+}
+#edDialog .ed-menuItem {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  padding: 13px;
+  gap: 13px;
+  white-space: normal;
+  justify-content: flex-start;
+}
+#edOptions strong {
+  font-size: 14px;
+}
+#edOptions small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#edOptions p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin-bottom: 6px;
+}
+#edOptions .ed-menuItem span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#edOptions .ed-menuItem svg {
+  color: var(--red);
+  width: 19px;
+  height: 19px;
+}
+#edOptions button.primary small {
+  color: white;
+}
+#edOptions h3 {
+  margin-top: 8px;
+}
+#edNote {
+  position: fixed;
+  bottom: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  z-index: 20;
+  color: white;
+  background: #262433;
+  border-radius: 8px;
+  padding: 11px 17px;
+  box-shadow: 0 5px 24px #2222;
+}
+#edBody.wide {
+  grid-template-columns: 1fr;
+}
+#edBody.wide #sourcePane,
+#edBody.wide #divider {
+  display: none;
+}
+@media (max-width: 1060px) {
+  .in-editor #workName {
+    width: 15vw;
+  }
+  nav .repo {
+    display: none;
+  }
+  #workNav {
+    margin-left: 6px;
+    padding-left: 8px;
+  }
+  #workNav button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 830px) {
+  #workName,
+  #fileNav button svg,
+  .in-editor .brand,
+  .ed-actions #find,
+  .ed-actions #undo,
+  .ed-actions #redo,
+  nav .repo,
+  nav .toEditor svg {
+    display: none !important;
+  }
+  #workNav {
+    padding-left: 0;
+    border: 0;
+    margin-left: 0;
+  }
+  #workNav button,
+  #fileNav button,
+  nav .toEditor {
+    font-size: 12px;
+    padding: 7px;
+  }
+  #fileNav {
+    gap: 0;
+  }
+  #edBody:not(.wide) {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 5px 1fr;
+  }
+  #divider {
+    cursor: default;
+  }
+  #divider:after {
+    width: 28px;
+    height: 2px;
+  }
+  .ed-toolbar {
+    padding-inline: 8px;
+    gap: 5px;
+  }
+  .in-editor nav {
+    height: 54px;
+    padding: 0 8px;
+  }
+  #workspace {
+    height: calc(100dvh - 55px);
+  }
+  #cm .CodeMirror {
+    font-size: 13px;
+  }
+  #viewport {
+    padding: 10px;
+  }
+  #workspace #addFrame {
+    font-size: 12px;
+    padding: 4px;
+  }
+  .ed-file {
+    max-width: 28vw;
+  }
+  #workspace #compile {
+    padding: 5px 8px;
+  }
+  .tex-badge {
+    display: none;
+  }
+  .ed-actions {
+    border: none;
+    padding-left: 2px;
+  }
+  .ed-auto {
+    font-size: 11px;
+  }
+  .pdfTools {
+    height: 37px;
+  }
+}
+@media (max-width: 670px) {
+  nav .brand {
+    display: none;
+  }
+  #app nav {
+    gap: 3px;
+  }
+  .in-editor nav .spacer {
+    display: none;
+  }
+  #workNav {
+    gap: 0;
+  }
+  #fileNav {
+    margin-left: auto;
+  }
+  #workNav button,
+  #fileNav button,
+  #app nav .toEditor,
+  #app nav #export,
+  #app nav #language {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  #app nav {
+    width: 100%;
+    padding-inline: 6px;
+  }
+  #app nav button {
+    min-width: auto;
+  }
+  #app nav .toEditor {
+    margin-left: 2px;
+  }
+}
+@media (max-width: 480px) {
+  #app nav .desktopOnly {
+    display: none;
+  }
+  #workspace #addFrame {
+    font-size: 0;
+  }
+  #workspace #addFrame svg {
+    display: block;
+  }
+  #app nav #workNav button {
+    font-size: 11px;
+  }
+  #workNav button {
+    padding: 5px 4px;
+  }
+  .ed-status {
+    font-size: 10px;
+    padding: 0 7px;
+  }
+  #app #fileNav button,
+  #app #language {
+    padding: 5px 4px;
+  }
+  .pdfTag {
+    display: none;
+  }
+}
+.previewModes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#draftTabs strong {
+  font-size: 13px;
+  font-weight: 550;
+  min-width: 52px;
+  text-align: center;
+}
+#draftTabs button {
+  font-size: 18px;
+  padding: 1px 11px;
+  color: var(--red);
+}
+#draftTabs button:disabled {
+  opacity: 0.35;
+}
+#counter {
+  max-width: 48%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#previewSource {
+  white-space: nowrap;
+}
+.in-editor #edBody #cm .CodeMirror-dialog input {
+  height: 28px;
+  padding: 0 6px;
+}
+@media (max-width: 600px) {
+  .previewModes {
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .previewModes #tabs button {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .previewModes #previewSource {
+    font-size: 11px;
+  }
+  #name {
+    max-width: 90px;
+  }
+}
+
+#localHelp {
+  padding: 14px 4%;
+  background: #fff3ce;
+  color: #614812;
+  text-align: center;
+  font-size: 13px;
+}
+#app .repo {
+  margin-left: 4px;
+}
+#edOptions .ed-row {
+  margin-bottom: 0;
+}
+#edBody .ed-status span {
+  white-space: nowrap;
+}

@@ -1,8 +1,31 @@
-# TopSight LaTeX · Beamer Studio
+# TopSight LaTeX
 
-**[Open Beamer Studio](https://dhtm6188-dot.github.io/TopSight-LaTeX/)** · [简体中文介绍](README.zh-CN.md) · [中文在线版](https://dhtm6188-dot.github.io/TopSight-LaTeX/?lang=zh) · [Download offline](https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/latest/download/TopSight-LaTeX.html) · [AGPL-3.0-only](LICENSE)
+[Open Beamer Studio](https://dhtm6188-dot.github.io/TopSight-LaTeX/) · **[Try the editor demo](https://dhtm6188-dot.github.io/TopSight-LaTeX/editor.html)** · [Download for Mac](https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/download/v0.5.0/TopSight-LaTeX-v0.5.0-Mac.zip) · [简体中文](README.zh-CN.md)
 
-Design a Beamer template for your next seminar. Try **16 themes** in your browser, preview a formula or table, then take the template to your own AI or LaTeX editor. No account, API key or paper upload is required.
+Design Beamer slides in your browser. On Mac, edit LaTeX beside the compiled PDF, move text and figures, or ask a vision model to improve a slide and check the result.
+
+[![The English Mac editor shows the source, compiled PDF and optional assistant side by side](docs/editor-en.png)](https://dhtm6188-dot.github.io/TopSight-LaTeX/editor.html)
+
+## Try it in your browser
+
+- **[Studio](https://dhtm6188-dot.github.io/TopSight-LaTeX/)** offers 16 layouts, university colors, live typography controls and exports for TeX, AI prompts and reusable skills. You can also [download Studio as one HTML file](https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/latest/download/TopSight-LaTeX.html).
+- **[Editor demo](https://dhtm6188-dot.github.io/TopSight-LaTeX/editor.html)** pairs six precompiled slides with their source. Click a slide to find its frame. Choose **Compare layouts** to turn two lists into a table, then download the matching PDF and TeX. The demo uses a preset edit. No account, API key or upload is needed.
+
+The English sample **Same Mean, Different Spread** uses fictional scores to explain sample standard deviation. [View PDF](examples/Same-Mean-Different-Spread.pdf) · [Read LaTeX](examples/Same-Mean-Different-Spread.tex) · [Get the editable project](examples/Same-Mean-Different-Spread.zip)
+
+## Edit your own slides on Mac
+
+1. Install Python 3.9+ and MacTeX on macOS. [Download v0.5.0](https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/download/v0.5.0/TopSight-LaTeX-v0.5.0-Mac.zip), unzip it and run **Open English Demo.command** or **Open TopSight LaTeX.command**. Keep the terminal window open. [Mac guide](MAC.md)
+2. Start in Studio or open a trusted .tex or ZIP project. Compile with XeLaTeX. Click the PDF to jump to the source or select **Move** to reposition supported elements. With the assistant open, the PDF takes half the width on wide displays. Drag the divider to adjust it.
+3. For optional AI help, choose **AI assistant → API settings** and connect your own vision model. Ask it to check the current slide, edit the source and review the compiled result. Compare both versions before applying. **Try a local demo** runs a fixed edit without using a model.
+
+![Comparing the original and revised slide in the Mac editor](docs/compare-en.png)
+
+Compilation runs locally. Model requests can send source, instructions, diagnostic excerpts, recent context and the entire visible PDF page image to your provider. Edit mode can make up to four calls for revision, repair and review. Provider charges may apply. Only share material you have permission to send.
+
+To run the Mac editor from a source checkout, use Node.js 22+ to run `node build-mac.cjs` before launching. GitHub Pages serves static files. Live compilation, drag editing and custom API connections run in the Mac edition.
+
+## Beamer Studio
 
 The studio opens in English with **Type** selected and the **Folio** theme on screen. Click **中文** to switch interfaces. You can choose the language of the final presentation separately.
 

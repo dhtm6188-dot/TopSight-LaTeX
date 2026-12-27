@@ -64,3 +64,31 @@ assert.equal(new Set(schools.map((u) => u.id)).size, 112);
 for (const school of schools) assert.match(school.tone.hex, /^#[a-f0-9]{6}$/);
 assert.equal(schools.find((u) => u.id === "ruc").tone.hex, "#ae0b2a");
 assert.equal(schools.find((u) => u.id === "tsinghua").tone.hex, "#660874");
+
+// The public build has no local gateway, credential form or server code.
+const fs = require("node:fs");
+const demo = fs.readFileSync("site-build/editor.html", "utf8");
+assert(page.includes("editorDemo"));
+assert(
+  demo.includes("Table-Layout") && demo.includes("Same-Mean-Different-Spread"),
+);
+assert(!demo.includes("DEMO_SOURCES"));
+assert(!/aiSecret|aiKeyForm|ai\/configure|server\.py/.test(page + demo));
+for (const name of ["Table-Layout", "Same-Mean-Different-Spread"]) {
+  const source = fs.readFileSync(
+    "site-build/examples/" + name + ".tex",
+    "utf8",
+  );
+  assert.equal(source.match(/^\\begin\{frame\}/gm).length, 6);
+  assert.doesNotMatch(source, /\p{Script=Han}/u);
+  assert.ok(
+    fs.readFileSync("site-build/examples/" + name + ".pdf").includes("%PDF"),
+  );
+}
+assert.deepEqual(fs.readdirSync("site-build").sort(), [
+  "assets",
+  "editor.html",
+  "examples",
+  "index.html",
+  "slides",
+]);

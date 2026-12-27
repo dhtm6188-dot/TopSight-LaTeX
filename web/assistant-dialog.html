@@ -1,0 +1,17 @@
+<dialog id="aiConfig" class="aiDialog">
+ <form id="aiKeyForm" autocomplete="off">
+  <div class="aiFlex"><h2 data-t="API settings|API 设置"></h2><span class="spacer"></span><button type="button" class="icon" id="aiCancel" data-icon="x" data-tip="Close|关闭"></button></div>
+  <label><span data-t="Provider|模型服务"></span><select id="aiProvider"><option value="openai">OpenAI</option><option value="qwen" data-t="Qwen · Beijing|阿里云百炼 · 北京"></option><option value="ollama" data-t="Ollama · local|Ollama · 本机"></option><option value="custom" data-t="Custom · Chat Completions|自定义 · 兼容 Chat Completions"></option></select></label>
+  <label><span data-t="API base URL|接口地址"></span><input id="aiURL" type="url" required spellcheck="false" placeholder="https://example.com/v1"></label>
+  <label><span data-t="Model ID|模型名称"></span><input id="aiModelId" maxlength="150" required spellcheck="false"></label>
+  <label><span>API Key</span><input id="aiSecret" type="password" maxlength="1800" autocomplete="new-password" spellcheck="false"></label>
+  <p data-t="Use a vision model to review PDF pages. The key stays in local service memory for this tab and is sent only to the endpoint you select. Verify the URL first.|看图请选视觉模型。密钥仅保存在本机服务的会话内存中，调用时发往所选接口。请核对地址后再填写。"></p>
+  <p data-t="Testing sends one synthetic image, never your paper. Providers may charge for requests.|检测只发送一张自制色块，不发送文档。调用可能产生费用。"></p>
+  <div id="aiTestResult" role="status" hidden></div>
+  <div class="aiFlex"><button type="button" id="aiForget" class="link" data-t="Forget key|清除密钥"></button><span class="spacer"></span><button type="button" id="aiTest" data-t="Test vision|检测看图"></button><button class="primary" id="aiSave" data-t="Use for this session|本次使用"></button></div>
+ </form>
+</dialog>
+<dialog id="aiComparison" class="aiDialog">
+ <div class="aiFlex"><h2 data-t="Review compiled pages|核对编译结果"></h2><span class="spacer"></span><button id="aiBack" data-t="Back|返回"></button></div>
+ <div class="aiSides"><figure><figcaption id="aiBeforeLabel"></figcaption><img id="aiBeforeImg" alt="Before"></figure><figure><figcaption id="aiAfterLabel"></figcaption><img id="aiAfterImg" alt="After"></figure></div>
+</dialog>

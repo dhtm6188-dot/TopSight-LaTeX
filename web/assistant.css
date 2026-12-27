@@ -1,0 +1,560 @@
+#edRegion {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+#edBody {
+  min-width: 0;
+}
+#aiPane {
+  background: #fff;
+  flex: 0 0 clamp(316px, 25%, 520px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--stroke);
+  color: #25232b;
+  line-height: 1.55;
+  position: relative;
+  z-index: 10;
+}
+.aiFlex,
+.aiTop,
+.aiTop strong,
+.aiChips,
+.aiSeal,
+#aiChips button,
+#workspace #aiToggle,
+#aiPane .aiChips button,
+.aiStep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#workspace #aiToggle {
+  border: 1px solid #dac6cc;
+  background: #fff;
+  color: var(--red);
+  padding: 6px 12px;
+  font-size: 13px;
+}
+#workspace #aiToggle[aria-pressed="true"] {
+  background: #f9ebef;
+  border-color: #dca9b4;
+}
+#aiPane .aiTop {
+  border-bottom: 1px solid var(--line);
+  height: 43px;
+  flex: none;
+  padding: 0 12px 0 16px;
+}
+.aiTop strong {
+  font-size: 14px;
+  gap: 6px;
+}
+.spark {
+  display: inline-flex;
+  color: var(--red);
+}
+#workspace #aiSettings,
+#workspace #aiClear,
+#workspace #aiModel {
+  font-size: 12px;
+  color: #696670;
+  padding: 5px 3px;
+  gap: 4px;
+}
+#workspace #aiSettings svg {
+  width: 14px;
+  height: 14px;
+}
+#aiHistory {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px 16px;
+  scrollbar-width: thin;
+}
+#aiWelcome {
+  padding-top: clamp(10px, 6vh, 69px);
+  margin: auto;
+  max-width: 345px;
+}
+#aiWelcome h3 {
+  font-weight: 650;
+  font-size: 17px;
+  letter-spacing: -0.3px;
+  margin: 12px 0 6px;
+}
+#aiPane p,
+.aiDialog p {
+  color: #696874;
+  line-height: 1.65;
+  font-size: 13px;
+  margin: 0;
+}
+.aiSeal {
+  color: var(--red);
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #f9edf0;
+  justify-content: center;
+}
+#aiWelcome .aiSeal svg {
+  width: 22px;
+  height: 22px;
+}
+.aiChips {
+  flex-direction: column;
+  align-items: stretch;
+  margin: 18px 0 9px;
+}
+#workspace #aiPane .aiChips button {
+  background: #f8f8fa;
+  border: 1px solid #e9e8ec;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 11px 12px;
+  font-weight: 500;
+  font-size: 13px;
+  white-space: normal;
+  text-align: left;
+}
+#workspace #aiPane .aiChips button svg {
+  color: #85505f;
+  flex: none;
+}
+#workspace #aiPane .aiChips button:hover {
+  border-color: #cca9b4;
+  background: #fff6f8;
+}
+#workspace #aiDemo {
+  font-size: 12px;
+  padding: 5px 0;
+  font-weight: 450;
+}
+#aiBottom {
+  padding: 8px 13px 12px;
+  flex: none;
+  border-top: 1px solid #f0eff2;
+}
+#aiBottom .infoRow {
+  margin: 0 2px 5px;
+  gap: 3px;
+}
+#workspace #aiModel {
+  max-width: 70%;
+  overflow: hidden;
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--red);
+  text-align: left;
+}
+#aiComposer {
+  border: 1px solid #dddce0;
+  box-shadow: 0 2px 6px #18122007;
+  border-radius: 13px;
+  padding: 10px;
+}
+#aiComposer:focus-within {
+  border-color: #b77282;
+  box-shadow: 0 0 0 2px #f9edf0;
+}
+.aiOpts {
+  justify-content: space-between;
+}
+#aiScope {
+  width: auto;
+  margin: 0;
+  padding: 4px 26px 4px 8px;
+  border-color: #e6e5ea;
+  background-color: white;
+  font-size: 12px;
+  font-weight: 550;
+}
+#workspace #aiModes button {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+#workspace #aiModes button.on {
+  background: white;
+  color: var(--red);
+}
+#aiPrompt {
+  border: 0;
+  outline: 0;
+  padding: 4px 2px;
+  font-size: 14px;
+  line-height: 1.55;
+  height: 82px;
+  min-height: 56px;
+  max-height: 180px;
+  margin: 7px 0;
+  resize: vertical;
+}
+#aiComposer .check {
+  font-size: 12px;
+  color: #595561;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#aiComposer input {
+  margin: 0;
+}
+#workspace #aiSend {
+  padding: 7px 15px;
+  font-size: 13px;
+}
+#aiPane #aiDisclosure {
+  font-size: 11px;
+  margin: 7px 2px 0;
+  line-height: 1.45;
+  color: #73717c;
+  overflow-wrap: anywhere;
+}
+.aiLine {
+  font-size: 13.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0 0 15px;
+}
+.aiLine.user {
+  margin-left: 10%;
+  background: #f8eef1;
+  border-radius: 12px 12px 3px 12px;
+  padding: 9px 12px;
+  white-space: pre-wrap;
+}
+.aiLine.system,
+.aiLine.problem {
+  font-size: 12px;
+  background: #f7f7f8;
+  color: #635f6c;
+  padding: 9px 10px;
+  border-radius: 8px;
+}
+.aiLine.problem {
+  color: #90344b;
+  background: #fdf0f2;
+}
+#aiSteps {
+  padding: 9px 11px;
+  color: #555360;
+  border-radius: 8px;
+  background: #f7f7f8;
+  margin-bottom: 12px;
+}
+.aiStep {
+  font-size: 12px;
+  padding: 3px 0;
+}
+.aiStep:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: #2b8968;
+  border-radius: 50%;
+}
+.aiStep:last-child:before {
+  background: var(--red);
+  animation: breathe 0.85s infinite alternate;
+}
+#aiProposal {
+  padding: 12px;
+  border: 1px solid #dedce2;
+  border-radius: 12px;
+}
+#proposalTitle {
+  color: #24684d;
+  font-size: 13px;
+}
+#workspace #aiCompare {
+  font-size: 12px;
+  padding: 3px;
+}
+#workspace #aiAfter {
+  padding: 0;
+  display: block;
+  margin: 8px 0;
+  background: #eeeef0;
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #e7e6eb;
+}
+#aiThumb {
+  max-height: 240px;
+  object-fit: contain;
+  width: 100%;
+  display: block;
+}
+#aiPane #aiVerdict {
+  font-size: 12px;
+  color: #645861;
+  margin: 8px 0;
+  white-space: pre-wrap;
+}
+#aiDiff {
+  margin: 10px 0 12px;
+  font-size: 12px;
+}
+#aiDiff summary {
+  cursor: pointer;
+  color: #595562;
+}
+#aiDiffBody {
+  max-height: 220px;
+  overflow: auto;
+}
+#aiDiff pre {
+  font:
+    12px/1.55 Menlo,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 7px;
+  margin: 5px 0;
+}
+#aiDiff pre.add {
+  color: #1b634a;
+  background: #eaf7f2;
+}
+#aiDiff pre.del {
+  color: #8b2a3b;
+  background: #fff0f1;
+}
+#aiProposal .aiFlex:last-child button {
+  flex: 1;
+  font-size: 13px;
+}
+#workspace #aiReject {
+  border: 1px solid #dfdce0;
+}
+.aiDialog {
+  padding: 22px;
+  border: 0;
+  border-radius: 16px;
+  color: #26242c;
+  box-shadow: 0 15px 60px #18122030;
+}
+.aiDialog button {
+  font-size: 13px;
+}
+#aiConfig {
+  width: min(450px, 94vw);
+}
+#aiKeyForm {
+  display: grid;
+  gap: 12px;
+}
+#aiKeyForm label {
+  min-width: 0;
+}
+#aiKeyForm input,
+#aiKeyForm select {
+  margin-top: 5px;
+}
+#aiKeyForm p {
+  font-size: 12px;
+}
+#aiTestResult {
+  padding: 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #7f2539;
+  background: #fbf0f3;
+}
+#aiTestResult.ok {
+  color: #216044;
+  background: #ebf7f0;
+}
+#aiConfig input:read-only {
+  background: #f6f6f7;
+  color: #615f67;
+}
+#aiComparison {
+  width: min(1490px, 97vw);
+}
+.aiSides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.aiSides figure {
+  min-width: 0;
+  margin: 12px 0 0;
+}
+.aiSides img {
+  width: 100%;
+  display: block;
+  object-fit: contain;
+  max-height: 72dvh;
+  border: 1px solid #e3e2e5;
+  background: #eeeef0;
+}
+.aiSides figcaption {
+  font-weight: 600;
+  font-size: 13px;
+  color: #625f66;
+  margin-bottom: 8px;
+}
+.aiSides img:not([src]) {
+  display: none;
+}
+/* The assistant takes one quarter. Give the PDF two thirds of the rest. */
+@media (min-width: 1021px) {
+  #edRegion:has(#aiPane:not([hidden])) #edBody {
+    --fraction: var(--assistant-split, max(292px, calc(100% / 3 - 6px)));
+  }
+}
+@media (max-width: 1020px) {
+  #aiPane {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(375px, 100%);
+    box-shadow: -7px 0 26px #24142114;
+    background: #fff;
+  }
+  #aiTop {
+    pointer-events: auto;
+  }
+}
+@media (max-width: 660px) {
+  .aiSides {
+    grid-template-columns: 1fr;
+  }
+  #aiComparison img {
+    max-height: 35dvh;
+  }
+  #workspace #aiToggle {
+    font-size: 11px;
+    gap: 4px;
+    padding: 5px 7px;
+  }
+  #workspace #aiToggle svg {
+    display: none;
+  }
+  .ed-toolbar .ed-file {
+    max-width: 21vw;
+  }
+  .ed-toolbar .ed-actions {
+    flex-shrink: 0;
+  }
+  #aiConfig {
+    padding: 14px;
+  }
+  #aiKeyForm .aiFlex {
+    gap: 4px;
+  }
+  #aiKeyForm button {
+    padding: 7px;
+  }
+}
+@media (max-width: 475px) {
+  #workspace #aiToggle {
+    max-width: 54px;
+  }
+  .ed-toolbar .ed-file {
+    max-width: 17vw;
+  }
+  #workspace #aiToggle {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .ed-toolbar {
+    gap: 3px !important;
+  }
+  .ed-toolbar .ed-auto {
+    font-size: 10px;
+  }
+  .ed-toolbar .ed-actions #addFrame {
+    padding: 2px;
+  }
+  .ed-toolbar .ed-auto input {
+    width: 12px;
+  }
+  .ed-toolbar .ed-file {
+    flex: 1;
+  }
+}
+@media (max-height: 760px) {
+  #aiWelcome {
+    padding-top: 0;
+  }
+  #aiWelcome h3 {
+    margin-top: 5px;
+  }
+  #aiPrompt {
+    height: 54px;
+    margin: 5px 0;
+  }
+  .aiChips {
+    margin: 10px 0 4px;
+    gap: 5px;
+  }
+  #workspace #aiPane .aiChips button {
+    padding-block: 7px;
+  }
+  #aiBottom {
+    padding-bottom: 8px;
+  }
+  .aiSeal {
+    display: none;
+  }
+}
+
+#aiConfig select,
+#aiScope {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75 6 6.25 10.5 1.75' fill='none' stroke='%2325242b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+}
+#aiPane #aiBottom:has(#aiComposer[hidden]) {
+  padding-block: 2px;
+}
+#aiPane #aiBottom:has(#aiComposer[hidden]) .infoRow {
+  margin-bottom: 0;
+}
+#aiConfig #aiKeyForm .icon svg {
+  width: 18px;
+  height: 18px;
+}
+#aiConfig #aiKeyForm .icon {
+  border: 0;
+  background: transparent;
+}
+@media (max-width: 475px) {
+  #workspace #aiToggle {
+    max-width: none;
+    font-size: 11px;
+    padding: 5px 6px;
+  }
+  #workspace .ed-toolbar .ed-file {
+    flex: 1;
+    max-width: none;
+  }
+  #workspace .ed-toolbar #filename {
+    max-width: 100%;
+    font-size: 12px;
+  }
+  #workspace .ed-toolbar #dirtyDot {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  #workspace .ed-toolbar .tex-badge,
+  #workspace .ed-toolbar .ed-actions {
+    display: none;
+  }
+}

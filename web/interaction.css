@@ -1,0 +1,230 @@
+#pageStage {
+  position: relative;
+  flex: none;
+  margin: auto;
+  width: max-content;
+  height: max-content;
+  line-height: 0;
+}
+#pageStage:has(#pdfPage[hidden]) {
+  display: none;
+}
+#pageStage:focus {
+  outline: none;
+}
+#pageStage #pdfPage {
+  margin: 0;
+}
+#targets {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#targets.moving {
+  touch-action: none;
+}
+#targets.stale {
+  cursor: not-allowed;
+}
+#targets .hit {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 2px;
+  outline-offset: 1px;
+}
+#targets.moving .hit {
+  outline: 1px dashed #99244569;
+  background: #a60a2b06;
+}
+#targets .hit.over {
+  outline: 1.5px solid #9b1736b8;
+  background: #a919380c;
+}
+#targets .hit.selected {
+  outline: 1.5px solid #9b1736;
+  background: #a9193810;
+  z-index: 1;
+}
+#targets.moving .hit.selected:after {
+  content: "";
+  display: block;
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid white;
+  background: #9b1736;
+}
+#dragGhost {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  box-shadow: 0 2px 9px #55142c24;
+  outline: 1.5px solid #961438;
+  opacity: 0.92;
+}
+#dragGhost canvas {
+  width: 100%;
+  height: 100%;
+}
+#dragGhost span {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  line-height: 1.4;
+  color: white;
+  font-weight: 500;
+  font-size: 11px;
+  white-space: nowrap;
+  border-radius: 5px;
+  padding: 4px 7px;
+  background: #83142e;
+}
+#dragGhost.below span {
+  bottom: auto;
+  top: calc(100% + 6px);
+}
+#dragGhost.alignRight span {
+  right: 0;
+  left: auto;
+}
+#workspace #visualToggle {
+  color: #842039;
+  white-space: nowrap;
+  padding: 5px 8px;
+  margin-right: 4px;
+  border: 1px solid #e3d9dc;
+  font-size: 12px;
+}
+#workspace #visualToggle[aria-pressed="true"] {
+  border-color: #a33d54;
+  background: #fff0f3;
+  color: #8f1c35;
+}
+#visualStrip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 38px;
+  flex: none;
+  border-bottom: 1px solid #e3d9dc;
+  background: #fff9fa;
+  padding: 0 12px;
+  color: #812039;
+  font-size: 12px;
+}
+#visualStrip #offset {
+  font-size: 11px;
+  color: #75545d;
+  margin-left: 5px;
+  font-variant-numeric: tabular-nums;
+}
+#workspace #visualStrip button {
+  border: 1px solid #e9d9de;
+  background: white;
+  padding: 3px 7px;
+  color: #812039;
+  font-size: 12px;
+}
+#workspace #visualStrip button:hover {
+  border-color: #c3a4ac;
+}
+#mapStatus {
+  display: block;
+  max-width: 58%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #71565d;
+}
+#workspace .ed-status:has(#mapStatus) {
+  gap: 5px;
+}
+#pageStage.verify #targets {
+  cursor: progress !important;
+}
+#editDialog {
+  width: min(440px, 92vw);
+  color: inherit;
+  box-shadow: 0 10px 45px #0002;
+  padding: 22px;
+}
+#editDialog textarea {
+  margin: 12px 0 16px;
+  line-height: 1.7;
+}
+#edBody .CodeMirror-selected {
+  background: #f1cdd6;
+}
+#edBody #cm .CodeMirror-selected {
+  background: #f4ced8;
+}
+@container (max-width:500px) {
+  #visualToggle {
+    font-size: 0;
+  }
+}
+#pdfPane {
+  container-type: inline-size;
+}
+@container (max-width:510px) {
+  .pdfTag {
+    display: none;
+  }
+  #visualStrip #offset {
+    font-size: 10px;
+  }
+  #workspace #visualToggle {
+    font-size: 0;
+    gap: 0;
+    padding: 5px;
+  }
+  .pdfTools {
+    gap: 1px;
+    padding-inline: 4px;
+  }
+  #visualStrip {
+    gap: 3px;
+    padding-inline: 5px;
+  }
+}
+@container (max-width:390px) {
+  #visualStrip #offset {
+    display: none;
+  }
+  #mapStatus {
+    font-size: 10px;
+  }
+  #workspace #fit {
+    min-width: 37px;
+  }
+  #workspace .pdfTools button.icon {
+    width: 26px;
+  }
+}
+#visualStrip {
+  position: absolute;
+  top: 43px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  box-shadow: 0 1px 4px #5213270a;
+}
+#pdfPane {
+  position: relative;
+}
+#viewport {
+  padding-block: 44px;
+}
+@media (max-width: 830px) {
+  #visualStrip {
+    top: 37px;
+  }
+  #viewport {
+    padding-block: 42px;
+  }
+}

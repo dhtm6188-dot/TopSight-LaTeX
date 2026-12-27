@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-local="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TopSight LaTeX · Beamer Studio</title>
+<meta name="description" content="Design a reusable Beamer slide template. Export editable LaTeX or a portable AI skill. 支持中英文模板和 Skill 导出。">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23951d37'/%3E%3Cpath d='M6 7h20v4h-8v15h-4V11H6z' fill='white'/%3E%3C/svg%3E">
+<style>/* STYLES */</style>
+</head>
+<body>
+<div id="localHelp" hidden>Local build · Run “启动 TopSight LaTeX.command” to enable compilation and project import. 本机版请双击同目录中的「启动 TopSight LaTeX.command」使用编译与导入。</div>
+<template id="ui">
+<header><nav><b class="brand">TopSight <em>LaTeX</em></b><div id="workNav"><button id="navStudio" class="on" data-zh="模板工坊">Studio</button><button id="navEditor" data-zh="编辑器">Editor</button></div><span class="spacer"></span>
+<input id="workName" maxlength="80" aria-label="Project name" title="Project name">
+<span class="spacer desktopOnly"></span>
+<a class="repo" href="https://github.com/dhtm6188-dot/TopSight-LaTeX" target="_blank" rel="noopener">GitHub ↗</a>
+<button id="language" class="link" data-zh="English">Chinese</button>
+<div id="fileNav">
+<button id="openProject" data-icon="folder" data-zh="打开">Open</button>
+<button id="saveProject" data-icon="save" data-zh="保存">Save</button>
+<button id="exportProject" data-icon="download" class="primary" data-zh="导出">Export</button>
+</div>
+<button id="export" data-zh="导出模板" aria-haspopup="dialog">Export template</button><button class="primary toEditor" id="toEditor" data-zh="在编辑器中打开">Open in editor</button></nav></header>
+<main>
+<aside>
+<div class="between"><h2 data-zh="模板设置">Template settings</h2><button id="reset" class="link" data-zh="恢复默认">Reset</button></div>
+<div class="seg" id="options"></div>
+<section id="campusPane" hidden>
+<div class="schoolSearch">
+<label><span class="between"><span data-zh="搜索学校">Find a university</span><small id="count"></small></span>
+<input id="univSearch" type="search" placeholder="Name or initials, e.g. PKU" data-hint="输入校名、简称或拼音，如 人大、清华" autocomplete="off"></label>
+<div id="results"></div><p id="empty" hidden data-zh="未找到匹配学校，换个简称或在「排版」里自选颜色。">No matches. Try another name or choose your own color under Type.</p>
+</div>
+<div id="toneBox" hidden>
+<div class="between"><strong id="uniName"></strong><button class="link" id="removeSchool" data-zh="取消选校">Clear</button></div>
+<div class="toneLine"><i id="toneDot"></i><span id="toneLabel"></span><code id="toneValue"></code><a data-zh="色值来源 ↗" target="_blank" rel="noopener noreferrer" id="toneRef" hidden>Source ↗</a></div>
+<div class="toneLine" id="toneButtons"><div id="toneChoices"></div><label class="toneEdit"><span data-zh="自选颜色">Custom</span><input type="color" id="tonePicker" aria-label="Accent color"></label></div>
+<p id="toneNote"></p>
+</div>
+<p data-zh="校色用于匹配版式。需要署名时，在「封面」中填写。">School selection only sets the palette and suggests themes. Add an affiliation under Cover if you want it on the slide.</p>
+</section>
+<section id="type">
+<div class="pair"><label><span data-zh="中文字体">Chinese font</span><select id="zh"></select></label><label><span data-zh="西文字体">Latin font</span><select id="en"></select></label></div>
+<label hidden id="zhField"><span data-zh="本机中文字体名">Installed Chinese font</span><input id="zhName" placeholder="PingFang SC"></label>
+<label hidden id="enField"><span data-zh="本机西文字体名">Installed Latin font</span><input id="enName" placeholder="Times New Roman"></label>
+<div id="typeSizes" class="sliders"></div>
+<hr><div><div class="between"><h3 data-zh="主题色">Accent color</h3><code id="hex"></code></div><div id="swatches"></div><p id="contrast"></p></div>
+<div class="pair"><label><span data-zh="页脚署名">Footer label</span><input id="foot" placeholder="Seminar" data-hint="课堂汇报"></label><label><span data-zh="页脚短标题">Short title</span><input id="short" placeholder="Sample variation" data-hint="样本标准差"></label></div>
+</section>
+<section id="margins" hidden>
+<div class="between"><h3 data-zh="正文留白">Content margins</h3><label class="check"><input type="checkbox" id="lock"><span data-zh="左右同步">Link sides</span></label></div>
+<div id="insets" class="sliders"></div><label class="check"><input type="checkbox" checked id="showGuide"><span data-zh="显示参考线">Show guides</span></label><p data-zh="左右边距也影响封面。上下留白分别从页标题下方和页脚上方计算，虚线仅供参考。">Side margins also apply to the cover. Top and bottom spacing starts below the title and above the footer. Guides are for preview only.</p>
+</section>
+<section id="coverPane" hidden>
+<div><h3 data-zh="封面布局">Cover layout</h3><div id="layouts"></div></div>
+<label><span data-zh="标题">Title</span><input id="title"></label><label><span data-zh="副标题">Subtitle</span><input id="subtitle"></label>
+<div class="pair"><label><span data-zh="汇报人">Presenter</span><input id="author" placeholder="Presenter" data-hint="汇报人"></label><label><span data-zh="单位或课程">Affiliation</span><input id="org" placeholder="Statistics seminar" data-hint="统计学课堂"></label></div>
+<div id="coverSizes" class="sliders"></div>
+</section>
+<section id="ai" hidden>
+<h3 data-zh="生成汇报时的默认要求">Defaults for your next deck</h3>
+<div class="pair"><label><span data-zh="汇报语言">Deck language</span><select id="lang"></select></label><label><span data-zh="总页数（含封面）">Slides incl. cover</span><input id="pages" type="number" min="3" max="80" required></label></div>
+<label><span data-zh="汇报侧重点">Focus</span><textarea id="focus" rows="3" placeholder="Explain the identification strategy and interpret the main estimates." data-hint="重点讲识别策略和核心回归结果。"></textarea></label>
+<details class="skillAdvanced"><summary data-zh="自定义 Skill 名称">Customize skill name</summary><label><span data-zh="Skill 名称">Skill name</span><input id="slug" spellcheck="false"></label><p data-zh="使用小写英文字母、数字和短横线。不同课程可以分别命名。">Use lowercase letters, numbers and hyphens. Give each course its own skill name.</p>
+<div class="example"><h3 data-zh="调用示例">Try this prompt</h3><p id="example"></p></div>
+</details>
+</section>
+<details id="resume">
+<summary data-zh="保存或打开草稿">Save or open a draft</summary>
+<p data-zh="想下次接着调？先把草稿保存到电脑上。">Save a draft on this device and open it here to continue later.</p>
+<div><button id="save" data-zh="保存草稿">Save draft</button><button id="load" data-zh="打开草稿">Open draft</button></div>
+<input type="file" id="file" hidden accept=".json">
+</details>
+</aside>
+<article>
+<div class="between"><h2 id="name"></h2><div class="previewModes">
+<div class="seg" id="tabs"></div>
+<div class="seg" id="draftTabs" hidden>
+<button id="draftBack" aria-label="Previous">‹</button><strong id="draftNumber"></strong><button id="draftNext" aria-label="Next">›</button></div>
+<button class="link" id="previewSource" hidden></button></div></div>
+<div id="stage"><div id="paper"><div id="quick"></div><img id="exact" hidden alt="XeLaTeX"><div id="guide" hidden></div></div></div>
+<div class="between"><small id="info"></small><small id="counter"></small></div>
+<p id="warning" role="status"></p>
+<div class="between choose"><h2 data-zh="选择版式">Choose a theme</h2><div class="seg" id="collections"></div></div>
+<div id="grid"></div>
+</article>
+</main>
+<footer><span data-zh="分享文件前请核对署名和单位。">Check names and preferences before sharing your exports.</span><a href="https://github.com/dhtm6188-dot/TopSight-LaTeX" data-zh="源代码 · AGPL-3.0">Source · AGPL-3.0</a></footer>
+<div id="status" role="status" hidden></div>
+<dialog id="dlg" aria-labelledby="exportTitle">
+<div class="between"><h2 id="exportTitle" data-zh="你想怎么用这个模板？">How will you use this template?</h2><button id="close" data-zh="关闭" class="link">Close</button></div>
+<button class="useCase" id="aiFile">
+ <span><strong data-zh="交给 AI 做汇报">Make slides with AI</strong><small data-zh="文件里已有模板和要求。把它和论文一起发给 AI 就行。">Send this file and your paper to your AI. It includes the template and instructions.</small></span><code>TXT ↓</code>
+</button>
+<button class="useCase" id="tex">
+ <span><strong data-zh="自己编辑 LaTeX">Edit the LaTeX yourself</strong><small data-zh="下载可编辑的示例源码，用 XeLaTeX 编译。">Download the editable example and compile with XeLaTeX.</small></span><code>TEX ↓</code>
+</button>
+<button class="useCase" id="skill">
+ <span><strong data-zh="保存为 AI 技能（Skill）">Reuse as an AI skill</strong><small data-zh="适合经常做汇报的人。解压后装进支持 Skill 的 AI 工具，即可反复使用。">Unzip and install in a compatible AI tool to reuse this style across talks.</small></span><code>ZIP ↓</code>
+</button>
+<p role="alert" id="exportError" hidden></p>
+</dialog>
+</template>
+<div id="app"></div>
+<script>/* APP */</script>
+</body>
+</html>
