@@ -304,6 +304,7 @@ const assistantUI = (() => {
     prompt.value = "";
     el("aiMessages").replaceChildren();
     el("aiWelcome").hidden = false;
+    historyPane.scrollTop = 0;
     progressDone();
     refresh();
   }
@@ -335,7 +336,8 @@ const assistantUI = (() => {
         el("aiScope").value = "file";
     }
     refresh();
-    if (on) historyPane.scrollTop = historyPane.scrollHeight;
+    if (on)
+      historyPane.scrollTop = el("aiWelcome").hidden ? historyPane.scrollHeight : 0;
   }
   function refresh() {
     const busy = !!active,
@@ -369,6 +371,7 @@ const assistantUI = (() => {
         ? t("Ask about this page…", "想了解这一页的什么内容？")
         : t("Describe what to change…", "例如，把这页分成两栏，保留所有公式。");
     let target = config ? new URL(config.url).host : "";
+    el("aiModel").toggleAttribute("data-setup", !config);
     el("aiModel").textContent = config
       ? short(config.model)
       : t("No API configured", "尚未配置 API");

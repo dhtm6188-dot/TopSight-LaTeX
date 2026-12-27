@@ -77,16 +77,18 @@
   padding: 18px 16px;
   scrollbar-width: thin;
 }
-#aiWelcome {
-  padding-top: clamp(10px, 6vh, 69px);
-  margin: auto;
-  max-width: 345px;
+#aiHistory:has(#aiWelcome:not([hidden])) {
+  padding-block: 16px 10px;
 }
 #aiWelcome h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   font-weight: 650;
-  font-size: 17px;
+  font-size: 16px;
+  line-height: 1.35;
   letter-spacing: -0.3px;
-  margin: 12px 0 6px;
+  margin: 0 0 7px;
 }
 #aiPane p,
 .aiDialog p {
@@ -97,27 +99,29 @@
 }
 .aiSeal {
   color: var(--red);
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   background: #f9edf0;
   justify-content: center;
 }
 #aiWelcome .aiSeal svg {
-  width: 22px;
-  height: 22px;
+  width: 17px;
+  height: 17px;
 }
 .aiChips {
   flex-direction: column;
   align-items: stretch;
-  margin: 18px 0 9px;
+  gap: 6px;
+  margin: 12px 0 5px;
 }
 #workspace #aiPane .aiChips button {
   background: #f8f8fa;
   border: 1px solid #e9e8ec;
   justify-content: flex-start;
   width: 100%;
-  padding: 11px 12px;
+  padding: 8px 11px;
   font-weight: 500;
   font-size: 13px;
   white-space: normal;
@@ -196,6 +200,10 @@
   max-height: 180px;
   margin: 7px 0;
   resize: vertical;
+}
+/* Give longer requests extra room until the conversation begins. */
+#aiPane:has(#aiWelcome:not([hidden])) #aiPrompt {
+  height: clamp(52px, 100dvh - 644px, 144px);
 }
 #aiComposer .check {
   font-size: 12px;
@@ -485,29 +493,62 @@
     flex: 1;
   }
 }
-@media (max-height: 760px) {
-  #aiWelcome {
-    padding-top: 0;
+@media (max-height: 720px) {
+  #aiHistory:has(#aiWelcome:not([hidden])) {
+    padding-block: 10px 6px;
   }
   #aiWelcome h3 {
-    margin-top: 5px;
+    margin-bottom: 4px;
   }
-  #aiPrompt {
-    height: 54px;
-    margin: 5px 0;
+  #aiPane #aiWelcome p {
+    line-height: 1.45;
   }
   .aiChips {
-    margin: 10px 0 4px;
+    margin: 8px 0 3px;
     gap: 5px;
   }
   #workspace #aiPane .aiChips button {
-    padding-block: 7px;
+    padding-block: 6px;
+  }
+  #aiPrompt {
+    height: 56px;
+    margin: 4px 0;
   }
   #aiBottom {
-    padding-bottom: 8px;
+    padding-block: 4px 7px;
   }
-  .aiSeal {
+  #aiComposer {
+    padding: 8px;
+  }
+}
+@media (max-height: 620px) {
+  #aiHistory:has(#aiWelcome:not([hidden])) {
+    padding-block: 6px 4px;
+  }
+  #aiBottom .infoRow {
+    margin-bottom: 1px;
+  }
+  #workspace #aiModel,
+  #workspace #aiClear {
+    padding-block: 2px;
+  }
+  #aiPane #aiDisclosure {
+    margin-top: 3px;
+  }
+  #aiPrompt {
+    min-height: 52px;
+  }
+}
+@media (max-height: 575px) {
+  /* The setup button already signals that a connection is needed. */
+  #aiPane:has(#aiWelcome:not([hidden])) .infoRow:has(#aiModel[data-setup]) {
     display: none;
+  }
+  #aiComposer {
+    padding-block: 5px;
+  }
+  #aiPrompt {
+    margin-block: 2px;
   }
 }
 

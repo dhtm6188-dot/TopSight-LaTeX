@@ -1,4 +1,4 @@
-"""Local-only TopSight LaTeX v0.5.0. Requires macOS, Python 3.9+, MacTeX."""
+"""Local-only TopSight LaTeX v0.5.1. Requires macOS, Python 3.9+, MacTeX."""
 import base64, concurrent.futures, hashlib, io, json, os, re, resource, http.client
 import secrets, signal, stat, subprocess, sys, tempfile, threading, time
 import unicodedata, urllib.parse, zipfile
@@ -610,7 +610,7 @@ def serve():
         / "Library"
         / "Caches"
         / "TopSight-LaTeX"
-        / ("v050-" + hashlib.sha256(os.fsencode(ROOT)).hexdigest()[:16])
+        / ("v051-" + hashlib.sha256(os.fsencode(ROOT)).hexdigest()[:16])
     )
     record.parent.mkdir(exist_ok=True, parents=True, mode=0o700)
     if reuse(record):

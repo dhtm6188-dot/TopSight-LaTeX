@@ -1,6 +1,6 @@
 # TopSight LaTeX
 
-[Open Beamer Studio](https://dhtm6188-dot.github.io/TopSight-LaTeX/) · **[Try the editor demo](https://dhtm6188-dot.github.io/TopSight-LaTeX/editor.html)** · [Download for Mac](https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/download/v0.5.0/TopSight-LaTeX-v0.5.0-Mac.zip) · [简体中文](README.zh-CN.md)
+[Open Beamer Studio](https://dhtm6188-dot.github.io/TopSight-LaTeX/) · **[Try the editor demo](https://dhtm6188-dot.github.io/TopSight-LaTeX/editor.html)** · [Download for Mac](https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/download/v0.5.1/TopSight-LaTeX-v0.5.1-Mac.zip) · [简体中文](README.zh-CN.md)
 
 Design Beamer slides in your browser. On Mac, edit LaTeX beside the compiled PDF, move text and figures, or ask a vision model to improve a slide and check the result.
 
@@ -9,15 +9,15 @@ Design Beamer slides in your browser. On Mac, edit LaTeX beside the compiled PDF
 ## Try it in your browser
 
 - **[Studio](https://dhtm6188-dot.github.io/TopSight-LaTeX/)** offers 16 layouts, university colors, live typography controls and exports for TeX, AI prompts and reusable skills. You can also [download Studio as one HTML file](https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/latest/download/TopSight-LaTeX.html).
-- **[Editor demo](https://dhtm6188-dot.github.io/TopSight-LaTeX/editor.html)** pairs six precompiled slides with their source. Click a slide to find its frame. Choose **Compare layouts** to turn two lists into a table, then download the matching PDF and TeX. The demo uses a preset edit. No account, API key or upload is needed.
+- **[Editor demo](https://dhtm6188-dot.github.io/TopSight-LaTeX/editor.html)** pairs six precompiled slides with their source. Click a slide to find its frame. Choose **Compare layouts** to turn two lists into a table, then download the matching PDF and TeX. The demo uses a preset edit. No account, API key or upload is needed. [See the browser demo screenshot](docs/demo-en.png)
 
 The English sample **Same Mean, Different Spread** uses fictional scores to explain sample standard deviation. [View PDF](examples/Same-Mean-Different-Spread.pdf) · [Read LaTeX](examples/Same-Mean-Different-Spread.tex) · [Get the editable project](examples/Same-Mean-Different-Spread.zip)
 
 ## Edit your own slides on Mac
 
-1. Install Python 3.9+ and MacTeX on macOS. [Download v0.5.0](https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/download/v0.5.0/TopSight-LaTeX-v0.5.0-Mac.zip), unzip it and run **Open English Demo.command** or **Open TopSight LaTeX.command**. Keep the terminal window open. [Mac guide](MAC.md)
+1. Install Python 3.9+ and MacTeX on macOS. [Download v0.5.1](https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/download/v0.5.1/TopSight-LaTeX-v0.5.1-Mac.zip), unzip it and run **Open English Demo.command** or **Open TopSight LaTeX.command**. Keep the terminal window open. [Mac guide](MAC.md)
 2. Start in Studio or open a trusted .tex or ZIP project. Compile with XeLaTeX. Click the PDF to jump to the source or select **Move** to reposition supported elements. With the assistant open, the PDF takes half the width on wide displays. Drag the divider to adjust it.
-3. For optional AI help, choose **AI assistant → API settings** and connect your own vision model. Ask it to check the current slide, edit the source and review the compiled result. Compare both versions before applying. **Try a local demo** runs a fixed edit without using a model.
+3. For optional AI help, choose **AI assistant → API settings** and connect your own vision model. Ask it to check the current slide, edit the source and review the compiled result. Compare both versions before applying. **Try a local demo** runs a fixed edit without using a model. The compact assistant keeps quick actions and the prompt together on smaller screens.
 
 ![Comparing the original and revised slide in the Mac editor](docs/compare-en.png)
 

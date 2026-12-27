@@ -189,18 +189,38 @@
         font-size: 21px;
       }
       .panel {
-        padding: clamp(18px, 2vw, 34px);
+        padding: 16px;
         overflow: auto;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 9px;
         flex: 1;
       }
-      h1 {
-        font-size: 19px;
+      #status:empty {
+        display: none;
+      }
+      .panel h1 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 16px;
         line-height: 1.35;
         letter-spacing: -0.3px;
-        margin: 6px 0 0;
+        margin: 0;
+      }
+      .seal {
+        display: grid;
+        place-items: center;
+        color: var(--red);
+        background: var(--soft);
+        width: 28px;
+        height: 28px;
+        flex: none;
+        border-radius: 8px;
+      }
+      .panel p {
+        font-size: 13px;
+        line-height: 1.55;
       }
       h2 {
         font-size: 15px;
@@ -249,6 +269,19 @@
       }
       [hidden] {
         display: none !important;
+      }
+      @media (max-height: 680px) {
+        .panel {
+          gap: 6px;
+          padding-block: 10px;
+        }
+        .panel button,
+        .panel a {
+          padding-block: 7px;
+        }
+        hr {
+          margin-block: 4px;
+        }
       }
       @media (max-width: 950px) {
         main {
@@ -340,7 +373,7 @@
       <a
         id="mac"
         class="primary"
-        href="https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/download/v0.5.0/TopSight-LaTeX-v0.5.0-Mac.zip"
+        href="https://github.com/dhtm6188-dot/TopSight-LaTeX/releases/download/v0.5.1/TopSight-LaTeX-v0.5.1-Mac.zip"
         data-zh="下载 Mac 版 ↓"
         >Download for Mac ↓</a
       >
@@ -380,14 +413,31 @@
           <b class="spark">✧</b><b data-zh="AI 助手演示">AI assistant demo</b>
         </div>
         <div class="panel">
-          <h1 data-zh="把两组成绩改成对照表">
-            Turn two lists of scores into a table
+          <h1>
+            <span class="seal" aria-hidden="true">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M10 3c0 5-3 8-8 9 5 1 8 4 8 9 1-5 4-8 9-9-5-1-8-4-9-9ZM19 2v5m-2.5-2.5h5M19 17v5m-2.5-2.5h5"
+                />
+              </svg>
+            </span>
+            <span data-zh="把两组成绩改成对照表"
+              >Turn the lists into a table</span
+            >
           </h1>
           <p
-            data-zh="对比第 2 页的两种排版，再选择是否应用。演示使用预先编译的示例，不调用模型。"
+            data-zh="对比第 2 页的两种排版，再决定是否应用。演示使用预编译样例，不调用模型。"
           >
-            Compare two layouts for slide 2 and decide which to keep. This
-            example uses a preset edit and makes no AI calls.
+            Compare two layouts for slide 2. This preset edit makes no AI calls.
           </p>
           <button class="primary" id="compare" data-zh="对比两种排版">
             Compare layouts
@@ -401,9 +451,8 @@
           <p
             data-zh="Mac 版支持本机编译、拖动编辑和源码定位。配置自己的 API Key 后，视觉模型可以查看 PDF、修改源码和修复编译错误。"
           >
-            Compile locally, move elements and jump to source on Mac. Connect a
-            vision model with your API key to review the PDF, revise the source
-            and fix compilation errors.
+            Compile locally, drag elements and jump to source. Connect your own
+            vision model to check the PDF and fix compilation errors.
           </p>
           <a
             href="https://github.com/dhtm6188-dot/TopSight-LaTeX/blob/main/MAC.md"

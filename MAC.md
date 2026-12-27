@@ -1,4 +1,4 @@
-# TopSight LaTeX v0.5.0 for Mac
+# TopSight LaTeX v0.5.1 for Mac
 
 Start with **Open English Demo.command**. It opens a six-slide Beamer presentation in the English editor, with the source, compiled PDF and AI assistant side by side. Keep the terminal window open while you work. Press Control+C in the server window to stop it.
 

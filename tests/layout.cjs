@@ -28,6 +28,42 @@ const path = require("node:path");
           el(".pdfTools").scrollWidth - el(".pdfTools").clientWidth,
         ];
       });
+    // Quick actions and the composer must fit together even on short windows.
+    for (const language of ["en", "zh"]) {
+      if (language === "zh") await p.click("#language");
+      for (const [width, height] of [
+        [1512, 768],
+        [1280, 720],
+        [1024, 600],
+        [320, 568],
+        [1180, 540],
+      ]) {
+        await p.setViewportSize({ width, height });
+        await p.waitForFunction(
+          () => document.querySelector("#aiDemo").clientHeight > 0,
+        );
+        const fits = await p.evaluate(() => {
+          const rect = (s) => document.querySelector(s).getBoundingClientRect();
+          const history = document.querySelector("#aiHistory");
+          const icon = rect(".aiSeal");
+          const label = rect("#aiWelcome h3 [data-t]");
+          return (
+            icon.width > 0 &&
+            icon.right < label.left &&
+            icon.bottom > label.top &&
+            history.scrollHeight <= history.clientHeight + 1 &&
+            rect("#aiSend").bottom <= innerHeight &&
+            rect("#aiPrompt").height >= 52
+          );
+        });
+        assert(
+          fits,
+          "Assistant overflow " + [language, width, height].join(" "),
+        );
+      }
+      await p.setViewportSize({ width: 1536, height: 870 });
+    }
+    await p.click("#language");
     const drag = async (x) => {
       const box = await p.locator("#divider").boundingBox();
       await p.mouse.move(box.x + 3, box.y + 100);
