@@ -1,0 +1,14 @@
+.DS_Store
+.env*
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.log
+*.zip
+*.pdf
+*.nav
+*.snm
+*.toc
+/node_modules/
+/site-build/

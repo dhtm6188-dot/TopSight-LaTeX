@@ -1,0 +1,16 @@
+\setbeamercolor{topsight foot left}{fg=white,bg=darkred}
+\setbeamercolor{topsight foot middle}{fg=deepred,bg=footgray}
+\setbeamercolor{topsight foot right}{fg=deepred,bg=white}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.28\paperwidth,ht=.30cm,dp=.06cm,center]{topsight foot left}
+      \fontsize{7}{8}\selectfont\footerleft
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.54\paperwidth,ht=.30cm,dp=.06cm,center]{topsight foot middle}
+      \fontsize{7}{8}\selectfont\footermid
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.18\paperwidth,ht=.30cm,dp=.06cm,center]{topsight foot right}
+      \fontsize{7}{8}\selectfont\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+}

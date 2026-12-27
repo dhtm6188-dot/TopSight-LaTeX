@@ -1,0 +1,43 @@
+const assert = require("node:assert/strict"),
+  { makeTex, validate, initial } = require("../web/engine.js"),
+  { build, templates } = require("../build.cjs");
+const source = templates();
+for (let ui of ["en", "zh"]) {
+  for (let i = 0; i < 10; i++) {
+    const o = {
+      ...initial(ui),
+      theme: i,
+      cover: ["band", "center", "left"][i % 3],
+      body: 11,
+      leading: 1.5,
+      author: "A_B & #1",
+      left: 13,
+      right: 10,
+    };
+    const t = makeTex(o, source);
+    assert.ok(t.includes("\\author{A\\_B \\& \\#1}"));
+    assert.ok(t.includes("\\fontsize{11}{16.5}"));
+    assert.ok(t.includes("text margin left=13mm,text margin right=10mm"));
+    assert.ok(t.includes(ui === "en" ? "A classroom question" : "课堂练习"));
+    assert.equal(t.match(/\\begin\{frame\}/g).length, 4);
+    if (i === 4)
+      assert.ok(t.includes("frametitle right}{fg=white,bg=deepred}"));
+  }
+}
+assert.equal(validate({ version: 1, pages: "10", lang: "英文" }).lang, "en");
+for (let change of [
+  { theme: 10 },
+  { body: "11" },
+  { zh: "custom", zhName: "invalid{font}" },
+  { lang: "missing" },
+  { pages: 99 },
+])
+  assert.throws(() => validate({ ...initial("en"), ...change }));
+const page = build();
+assert(!page.includes("/* APP */"));
+assert(!/<script[^>]*\bsrc=|<link[^>]*href=["']https?:/i.test(page));
+assert.equal(
+  page,
+  require("node:fs").readFileSync("site-build/index.html", "utf8"),
+);
+console.log("20 template combinations and page build passed.");

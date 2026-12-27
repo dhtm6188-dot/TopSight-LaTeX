@@ -1,0 +1,48 @@
+% BEGIN CONTENT | Replace all examples. The scores are fictional.
+\begin{frame}{Same mean, different spread}
+\begin{slidebody}
+\subhead{A classroom question}
+Both groups have a mean score of 80. Which group is more consistent?
+\vspace{0.5em}
+\begin{tightitemize}
+\item Group A scored 78, 79, 80, 81 and 82.
+\item Group B scored 60, 70, 80, 90 and 100.
+\end{tightitemize}
+\vspace{0.8em}
+\hl{Look closer}\quad How far is each score from its group mean?
+\end{slidebody}
+\end{frame}
+
+\begin{frame}{How do we measure spread?}
+\begin{slidebody}
+\subhead{Sample standard deviation}
+\[
+ s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2}
+\]
+\eqnote{Here $x_i$ is one score, $\bar{x}$ is the mean, and $n=5$.}
+\vspace{0.65em}
+The sums of squared deviations are 10 and 1000. Dividing by four and taking the square root gives $\sqrt{10/4}$ and $\sqrt{1000/4}$.
+\end{slidebody}
+\end{frame}
+
+\begin{frame}{Group B has ten times the standard deviation}
+\begin{slidebody}
+\begin{center}
+\begin{tabular*}{0.78\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Group & Mean & Sample SD & Range \\
+\midrule
+A & 80 & 1.58 & 4 \\
+B & 80 & 15.81 & 40 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{0.55em}
+\subhead{Interpretation}
+Group A has more consistent scores. These scores alone cannot tell us which teaching method works better.
+\par\medskip
+\source{Simulated classroom scores, in points.}
+\end{slidebody}
+\end{frame}
+% END CONTENT
+\end{document}

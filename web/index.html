@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-local="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TopSight LaTeX · Beamer Studio</title>
+<meta name="description" content="Design a reusable Beamer slide template. Export editable LaTeX or a portable AI skill. 支持中英文模板和 Skill 导出。">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23951d37'/%3E%3Cpath d='M6 7h20v4h-8v15h-4V11H6z' fill='white'/%3E%3C/svg%3E">
+<style>/* STYLES */</style>
+</head>
+<body>
+<template id="ui">
+<header><nav><b class="brand">TopSight <em>LaTeX</em></b><span class="spacer"></span>
+<button id="language" class="link" data-zh="English">中文</button>
+<button id="load" data-zh="导入配置">Import</button><button id="save" data-zh="保存配置">Save</button>
+<input type="file" id="file" hidden accept=".json">
+<button id="skill" class="primary" data-zh="导出 Skill ↓">Export Skill ↓</button></nav></header>
+<div class="intro"><div><h1 data-zh="Beamer 模板工坊">Beamer Studio</h1><p data-zh="设计你的学术汇报模板，交给自己的 AI 反复使用。">Design your slides once. Reuse the template with your own AI.</p></div>
+<a href="https://github.com/dhtm6188-dot/TopSight-LaTeX" target="_blank" rel="noopener">GitHub ↗</a></div>
+<main>
+<aside>
+<div class="between"><h2 data-zh="模板设置">Template settings</h2><button id="reset" class="link" data-zh="恢复默认">Reset</button></div>
+<div class="seg" id="options"></div>
+<section id="type">
+<div class="pair"><label><span data-zh="中文字体">Chinese font</span><select id="zh"></select></label><label><span data-zh="西文字体">Latin font</span><select id="en"></select></label></div>
+<label hidden id="zhField"><span data-zh="本机中文字体名">Installed Chinese font</span><input id="zhName" placeholder="PingFang SC"></label>
+<label hidden id="enField"><span data-zh="本机西文字体名">Installed Latin font</span><input id="enName" placeholder="Times New Roman"></label>
+<div id="typeSizes" class="sliders"></div>
+<hr><div><div class="between"><h3 data-zh="主题色">Accent color</h3><code id="hex"></code></div><div id="swatches"></div><p id="contrast"></p></div>
+<div class="pair"><label><span data-zh="页脚署名">Footer label</span><input id="foot" placeholder="Seminar" data-hint="课堂汇报"></label><label><span data-zh="页脚短标题">Short title</span><input id="short" placeholder="Sample variation" data-hint="样本标准差"></label></div>
+</section>
+<section id="margins" hidden>
+<div class="between"><h3 data-zh="正文留白">Content margins</h3><label class="check"><input type="checkbox" id="lock"><span data-zh="左右同步">Link sides</span></label></div>
+<div id="insets" class="sliders"></div><label class="check"><input type="checkbox" checked id="showGuide"><span data-zh="显示参考线">Show guides</span></label><p data-zh="左右边距也影响封面。上下留白分别从页标题下方和页脚上方计算，虚线仅供参考。">Side margins also apply to the cover. Top and bottom spacing starts below the title and above the footer. Guides are for preview only.</p>
+</section>
+<section id="coverPane" hidden>
+<div><h3 data-zh="封面布局">Cover layout</h3><div id="layouts"></div></div>
+<label><span data-zh="标题">Title</span><input id="title"></label><label><span data-zh="副标题">Subtitle</span><input id="subtitle"></label>
+<div class="pair"><label><span data-zh="汇报人">Presenter</span><input id="author" placeholder="Presenter" data-hint="汇报人"></label><label><span data-zh="单位或课程">Affiliation</span><input id="org" placeholder="Statistics seminar" data-hint="统计学课堂"></label></div>
+<div id="coverSizes" class="sliders"></div>
+</section>
+<section id="ai" hidden>
+<h3 data-zh="生成汇报时的默认要求">Defaults for your next deck</h3>
+<div class="pair"><label><span data-zh="汇报语言">Deck language</span><select id="lang"></select></label><label><span data-zh="总页数（含封面）">Slides incl. cover</span><input id="pages" type="number" min="3" max="80" required></label></div>
+<label><span data-zh="汇报侧重点">Focus</span><textarea id="focus" rows="3" placeholder="Explain the identification strategy and interpret the main estimates." data-hint="重点讲识别策略和核心回归结果。"></textarea></label>
+<label><span data-zh="Skill 名称">Skill name</span><input id="slug" spellcheck="false"></label><p data-zh="使用小写英文字母、数字和短横线。不同课程可以分别命名。">Use lowercase letters, numbers and hyphens. Give each course its own skill name.</p>
+<div class="example"><h3 data-zh="调用示例">Try this prompt</h3><p id="example"></p></div>
+<p data-zh="把解压后的技能文件夹导入支持 Skill 的工具。示例页用来展示排版，页数由你的 AI 在生成时使用。">Import the extracted folder into a compatible AI tool. The four sample slides show the layout. Your AI uses the requested slide count.</p>
+</section>
+<p id="tip" data-zh="「导出 Skill」会打包模板和写作要求。在「AI 偏好」中设置汇报语言、页数和侧重点。">Export a Skill to bundle the template with instructions for your AI. Set the language, slide count and focus in AI settings.</p>
+<div class="tools"><button id="zip" data-zh="导出 AI 模板包">AI bundle ↓</button><button id="tex" data-zh="下载 .tex">Save .tex</button><button id="copy" data-zh="复制提示词">Copy prompt</button></div>
+</aside>
+<article>
+<div class="between"><h2 id="name"></h2><div class="seg" id="tabs"></div></div>
+<div id="stage"><div id="paper"><div id="quick"></div><img id="exact" hidden alt="XeLaTeX"><div id="guide" hidden></div></div></div>
+<div class="between"><small id="info"></small><small id="counter"></small></div>
+<p id="warning" role="status"></p>
+<div class="between choose"><h2 data-zh="选择版式">Choose a theme</h2><small data-zh="16 ∶ 9　·　10 款主题">16 ∶ 9　·　10 themes</small></div>
+<div id="grid"></div>
+</article>
+</main>
+<footer><span data-zh="所有设置均在浏览器内编辑。分享导出包前请核对个人信息。">Check names and preferences before sharing your exports.</span><a href="https://github.com/dhtm6188-dot/TopSight-LaTeX" data-zh="源代码 · AGPL-3.0">Source · AGPL-3.0</a></footer>
+<div id="status" role="status" hidden></div>
+<dialog id="dlg"><div class="between"><h2 data-zh="给自己的 AI">Prompt for your AI</h2><button id="close" data-zh="关闭">Close</button></div><textarea readonly rows="11" id="prompt"></textarea><p data-zh="把这段要求与 main.tex、你的材料一起发送。">Share these instructions with main.tex and your source material.</p></dialog>
+</template>
+<div id="app"></div>
+<script>/* APP */</script>
+</body>
+</html>

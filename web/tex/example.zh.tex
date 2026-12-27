@@ -1,0 +1,49 @@
+% BEGIN CONTENT | Replace these demonstration frames. All data are fictional.
+\begin{frame}{两组平均分相同，成绩分布也一样吗？}
+\begin{slidebody}
+\subhead{课堂练习}
+两组各有五位同学，平均分都是 80 分。哪一组的成绩更集中？
+\vspace{0.5em}
+\begin{tightitemize}
+\item 甲组：78、79、80、81、82 分。
+\item 乙组：60、70、80、90、100 分。
+\end{tightitemize}
+\vspace{0.8em}
+\hl{观察重点}\quad 比较每个分数与本组均值的距离。
+\end{slidebody}
+\end{frame}
+
+\begin{frame}{如何量化分数的离散程度？}
+\begin{slidebody}
+\subhead{样本标准差}
+\[
+ s = \sqrt{\frac{1}{n-1}\sum_{i=1}^n (x_i-\bar{x})^2}
+\]
+\eqnote{这里，$x_i$ 是第 $i$ 位同学的成绩，$\bar{x}$ 是组内平均分，$n=5$。}
+\vspace{0.65em}
+甲组的离差平方和为 10，乙组为 1000。两组的标准差分别为
+$\sqrt{10/4}$ 和 $\sqrt{1000/4}$。
+\end{slidebody}
+\end{frame}
+
+\begin{frame}{乙组的样本标准差是甲组的十倍}
+\begin{slidebody}
+\begin{center}
+\begin{tabular*}{0.78\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+组别 & 平均分 & 样本标准差 & 极差 \\
+\midrule
+甲组 & 80 & 1.58 & 4 \\
+乙组 & 80 & 15.81 & 40 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{0.55em}
+\subhead{解读}
+甲组的成绩更集中。仅凭这两个小组的分数，无法判断教学方法的效果。
+\par\medskip
+\source{课堂演示用模拟数据，单位为分。}
+\end{slidebody}
+\end{frame}
+% END CONTENT
+\end{document}

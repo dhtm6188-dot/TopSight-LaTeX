@@ -1,0 +1,23 @@
+% ---------------- Reusable commands ----------------
+\newenvironment{tightitemize}{%
+  \begin{itemize}
+  \setlength{\itemsep}{0.12em}
+  \setlength{\parskip}{0pt}
+}{\end{itemize}}
+
+\newcommand{\hl}[1]{\textcolor{deepred}{#1}}
+\newcommand{\subhead}[1]{\par\vspace{0.25em}{\fontsize{9.2}{13}\selectfont\color{deepred}\bfseries #1}\par\vspace{0.08em}}
+\newcommand{\smallgray}[1]{{\fontsize{9.2}{13}\selectfont\color{ink}#1}}
+\newcommand{\fig}[2][]{\includegraphics[#1]{#2}}
+\newcommand{\source}[1]{{\vspace{0.08em}\fontsize{6.5}{8}\selectfont\color{warmgray}Source: #1\par}}
+\newcommand{\eqnote}[1]{\vspace{-0.10em}{\fontsize{9.2}{13}\selectfont\color{ink}#1\par\vspace{0.34em}}}
+\newcommand{\formulanote}[1]{{\fontsize{9.2}{13}\selectfont\hspace{2em}#1\par\vspace{0.12em}}}
+
+\newenvironment{slidebody}{%
+  \par
+  \fontsize{9.2}{13}\selectfont
+  \setlength{\abovedisplayskip}{0.30em}%
+  \setlength{\belowdisplayskip}{0.30em}%
+  \setlength{\abovedisplayshortskip}{0.18em}%
+  \setlength{\belowdisplayshortskip}{0.18em}%
+}{\par}

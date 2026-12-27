@@ -1,0 +1,31 @@
+% ---------------- Quiet frame title ----------------
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \ifx\insertframetitle\@empty\else
+    \nointerlineskip
+    \vspace*{0.23cm}%
+    \hspace*{-0.82cm}%
+    \begin{tikzpicture}
+      \node[anchor=west,inner sep=0pt,text=ink,font=\fontsize{12}{14}\bfseries\selectfont]
+        at (0.82cm,0.35cm) {\strut\insertframetitle};
+      \draw[linegray,line width=0.5pt] (0,0) -- (\paperwidth,0);
+    \end{tikzpicture}\hspace*{-0.92cm}%
+    \vspace{-0.02cm}
+  \fi
+}
+\makeatother
+
+% ---------------- Quiet footer ----------------
+\newcommand{\footerleft}{Presentation}
+\newcommand{\footermid}{Deck title}
+\newcommand{\footerright}{}
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \vbox to 0.36cm{\vfil
+    \hbox to \paperwidth{%
+      \hspace{0.82cm}{\fontsize{7}{8}\selectfont\color{warmgray}\footerleft\quad\footermid}%
+      \hfil
+      {\fontsize{7}{8}\selectfont\color{textred}\insertframenumber/\inserttotalframenumber}\hspace{0.82cm}%
+    }%
+  \vfil}%
+}

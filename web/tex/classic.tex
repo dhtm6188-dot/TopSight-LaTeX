@@ -1,0 +1,47 @@
+% ---------------- Frame title with progress line ----------------
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \ifx\insertframetitle\@empty
+  \else
+    \nointerlineskip
+    \vspace*{0.23cm}%
+    \hspace*{-0.82cm}%
+    \begin{tikzpicture}
+      \pgfmathsetmacro{\progress}{\insertframenumber/\inserttotalframenumber}
+      \node[
+        anchor=west,
+        inner sep=0pt,
+        text=black,
+        font=\fontsize{11}{11}\bfseries\selectfont
+      ] at (0.75cm, 0.35cm) {\strut\insertframetitle};
+      \draw[linegray, line width=0.6pt] (0, 0) -- (\paperwidth, 0);
+      \draw[textred, line width=0.6pt] (0, 0) -- ({\progress*\paperwidth}, 0);
+    \end{tikzpicture}\hspace*{-0.92cm}%
+    \vspace{-0.02cm}
+  \fi
+}
+\makeatother
+
+% ---------------- Footer ----------------
+\setbeamercolor{footleft}{fg=white,bg=darkred}
+\setbeamercolor{footmid}{fg=deepred,bg=footgray}
+\setbeamercolor{footright}{fg=deepred,bg=white}
+
+\newcommand{\footerleft}{Short Author / Topic}
+\newcommand{\footermid}{Short Deck Title}
+\newcommand{\footerright}{Venue / Year}
+
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=0.30\paperwidth,ht=0.30cm,dp=0.06cm,center]{footleft}
+      \raisebox{0.03cm}{\fontsize{7}{8}\selectfont \footerleft}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.50\paperwidth,ht=0.30cm,dp=0.06cm,center]{footmid}
+      \raisebox{0.03cm}{\fontsize{7}{8}\selectfont \footermid}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.20\paperwidth,ht=0.30cm,dp=0.06cm,center]{footright}
+      \raisebox{0.03cm}{\fontsize{7}{8}\selectfont \footerright\quad \insertframenumber/\inserttotalframenumber}
+    \end{beamercolorbox}%
+  }%
+}
