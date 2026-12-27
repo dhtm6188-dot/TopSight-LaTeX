@@ -15,8 +15,11 @@ function build() {
     read("style.css"),
   );
   const scripts = [
+    "const universityList=" + read("universities.json") + ";",
     "const fragments=" + JSON.stringify(templates()) + ";",
-    ...["engine", "zip", "copy", "client"].map((f) => read(f + ".js")),
+    ...["engine", "zip", "copy", "colour", "schools", "client"].map((f) =>
+      read(f + ".js"),
+    ),
   ];
   return page.replace("/* APP */", () =>
     scripts.join("\n").replace(/<\/script/gi, "<\\/script"),

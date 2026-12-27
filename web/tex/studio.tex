@@ -1,0 +1,38 @@
+% TopSight original layout primitives. Measurements use a 160 x 90 mm page.
+\newcommand{\footerleft}{}
+\newcommand{\footermid}{}
+\newcommand{\TSnum}{\ifnum\value{framenumber}<10 0\fi\insertframenumber}
+\newcommand{\TSpage}{\TSnum\,/\,\inserttotalframenumber}
+\newcommand{\TSsmall}{\fontsize{7}{8.4}\selectfont}
+\newcommand{\TShead}{\usebeamerfont{frametitle}\bfseries\strut\insertframetitle\strut\par}
+\newcommand{\TSart}{}
+\newcommand{\TSheader}{\TShead}
+\newcommand{\TSfoot}{\footerleft\enspace/\enspace\footermid\hfill\TSpage}
+\newcommand{\TScover}{}
+\colorlet{tsbase}{white}
+\colorlet{tstone}{ink}
+\colorlet{tsmute}{warmgray}
+\colorlet{tsaccent}{deepred}
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (160,90);
+    \clip (0,0) rectangle (160,90);
+    \fill[tsbase] (0,0) rectangle (160,90);
+    \TSart
+  \end{tikzpicture}%
+}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \hbox to \dimexpr\paperwidth-\TSleft-\TSright\relax{%
+  \begin{minipage}{\dimexpr\paperwidth-\TSleft-\TSright\relax}
+    \color{tstone}\raggedright\TSheader%
+    \ifx\insertframesubtitle\empty\else{\small\insertframesubtitle\par}\fi%
+  \end{minipage}}%
+}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hskip\TSleft{\TSsmall\color{tsmute}\TSfoot}\hskip\TSright}\vskip2.8mm%
+}
+\setbeamercolor{normal text}{fg=tstone,bg=}
+\setbeamercolor{structure}{fg=tsaccent}
+\setbeamercolor{alerted text}{fg=tsaccent}
+\setbeamertemplate{itemize item}{{\color{tsaccent}\raisebox{.17ex}{\rule{.42em}{.42em}}}}

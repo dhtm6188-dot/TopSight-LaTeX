@@ -1,5 +1,64 @@
 // Shared by the offline editor and the optional loopback compiler.
-const palette = ["#7d2233", "#23538b", "#266b56", "#505d75"];
+// Appended indices preserve all previous template.json files.
+const studioThemes = [
+  {
+    id: "folio",
+    en: "texgyrepagella",
+    name: "Folio",
+    cn: "书页",
+    color: "#873f30",
+  },
+  {
+    id: "spine",
+    en: "texgyreheros",
+    name: "Spine",
+    cn: "侧签",
+    color: "#254e76",
+  },
+  { id: "halo", name: "Halo", cn: "晨弧", color: "#096e64" },
+  {
+    id: "balance",
+    en: "texgyretermes",
+    cover: "center",
+    name: "Balance",
+    cn: "中轴",
+    color: "#634979",
+  },
+  {
+    id: "marker",
+    en: "texgyreheros",
+    name: "Marker",
+    cn: "标记",
+    color: "#a53c12",
+  },
+  { id: "nocturne", name: "Nocturne", cn: "夜读", color: "#0b7585" },
+];
+function edition(i) {
+  return studioThemes[i - 10];
+}
+function themePreset(index) {
+  const d = edition(index);
+  return {
+    color: d?.color || palette[0],
+    en: d?.en || "lmsans10",
+    cover: d?.cover || "left",
+  };
+}
+function switchTheme(o, theme) {
+  const prev = themePreset(o.theme),
+    next = themePreset(theme);
+  for (const k of Object.keys(next))
+    if (
+      o[k] === prev[k] &&
+      (k !== "color" || !o.toneMode || o.toneMode === "theme")
+    )
+      o[k] = next[k];
+  o.theme = theme;
+}
+const palette = [
+  "#7d2233", "#23538b", "#266b56", "#505d75",
+  "#6e207c", "#006f91", "#906617",
+];
 const presets = {
   zh: ["FandolSong", "FandolHei", "FandolKai", "FandolFang", "custom"],
   en: [
@@ -42,6 +101,8 @@ const limits = {
 };
 const defaults = {
   version: 3,
+  toneMode: "theme",
+  university: "",
   ui: "en",
   theme: 0,
   color: palette[0],
@@ -89,12 +150,20 @@ function validate(v) {
   if (
     !Number.isInteger(o.theme) ||
     o.theme < 0 ||
-    o.theme >= 10 ||
+    o.theme >= 10 + studioThemes.length ||
     !Number.isInteger(o.pages) ||
     o.pages < 3 ||
     o.pages > 80 ||
     typeof o.color !== "string" ||
     !/^#[a-fA-F0-9]{6}$/.test(o.color)
+  )
+    fail();
+  // Old drafts may contain an uploaded image. Only migrate the palette.
+  if (o.toneMode === "badge") o.toneMode = "manual";
+  if (!["theme", "school", "alternate", "manual"].includes(o.toneMode)) fail();
+  if (
+    typeof o.university !== "string" ||
+    !/^[a-z0-9]{0,16}$/.test(o.university)
   )
     fail();
   for (const [k, a] of Object.entries(presets)) if (!a.includes(o[k])) fail();
@@ -223,6 +292,8 @@ function makeTex(settings, templates) {
       "}{" +
       Number((n * o.leading).toFixed(2)) +
       "}\\selectfont";
+  const design = edition(o.theme);
+  const left = o.left + (design?.id === "spine" ? 11 : 0);
   const stock = [
     "",
     "",
@@ -235,22 +306,36 @@ function makeTex(settings, templates) {
     "Pittsburgh",
     "Szeged",
   ][o.theme];
-  const style = stock ? "\\usetheme{" + stock + "}" : templates.base;
-  const extra = stock
+  const style = design
+    ? "% TopSight / " + design.name
+    : stock
+      ? "\\usetheme{" + stock + "}"
+      : templates.base;
+  const extra = design
     ? [
-        templates.stock,
-        stock === "Warsaw"
-          ? templates.warsaw
-          : "\\setbeamercolor{frametitle}{fg=deepred,bg=footgray}",
-        templates[
-          [2, 3].includes(o.theme)
-            ? "three"
-            : [7, 8].includes(o.theme)
-              ? "quiet"
-              : "split"
-        ],
+        "\\newcommand{\\TSleft}{" +
+          left +
+          "mm}\\newcommand{\\TSright}{" +
+          o.right +
+          "mm}",
+        templates.studio,
+        templates[design.id],
       ]
-    : [o.theme === 0 ? templates.classic : templates.minimal];
+    : stock
+      ? [
+          templates.stock,
+          stock === "Warsaw"
+            ? templates.warsaw
+            : "\\setbeamercolor{frametitle}{fg=deepred,bg=footgray}",
+          templates[
+            [2, 3].includes(o.theme)
+              ? "three"
+              : [7, 8].includes(o.theme)
+                ? "quiet"
+                : "split"
+          ],
+        ]
+      : [o.theme === 0 ? templates.classic : templates.minimal];
   let t = [
     "% !TEX program = xelatex",
     "% TopSight LaTeX | Run XeLaTeX twice.",
@@ -260,7 +345,12 @@ function makeTex(settings, templates) {
     fonts(o),
     templates.colors,
     ...extra,
-    templates.commands,
+    design
+      ? templates.commands
+          .replaceAll("{deepred}", "{tsaccent}")
+          .replaceAll("{warmgray}", "{tsmute}")
+          .replaceAll("{ink}", "{tstone}")
+      : templates.commands,
   ].join("\n");
   const content = templates["example." + o.ui];
   const band = o.cover === "band",
@@ -277,7 +367,7 @@ function makeTex(settings, templates) {
     )
     .replace(
       "text margin left=0.82cm,text margin right=0.82cm",
-      "text margin left=" + o.left + "mm,text margin right=" + o.right + "mm",
+      "text margin left=" + left + "mm,text margin right=" + o.right + "mm",
     )
     .replace("\\hspace*{-0.82cm}%", "\\hspace*{-" + o.left + "mm}%")
     .replace("\\hspace*{-0.92cm}%", "\\hspace*{-" + (o.right + 1) + "mm}%")
@@ -308,14 +398,21 @@ function makeTex(settings, templates) {
     "% LOCKED COVER\n\\setbeamertemplate{title page}{%\n\\noindent\\begin{minipage}{\\linewidth}\n" +
     align +
     "\n";
+  if (design) t += "\\TScover\n";
   if (band) t += "\\begin{beamercolorbox}[wd=\\linewidth,sep=3mm]{tsband}\n";
   const gap = "\\vspace*{" + o.gap + "mm}\n";
-  t += "{" + sz(o.coverSize) + "\\bfseries\\inserttitle\\par}\n";
+  const titleColor =
+    o.university && !band
+      ? design
+        ? "\\color{tsaccent}"
+        : "\\color{deepred}"
+      : "";
+  t += "{" + titleColor + sz(o.coverSize) + "\\bfseries\\inserttitle\\par}\n";
   if (x.subtitle) t += gap + "{" + sz(o.subSize) + "\\insertsubtitle\\par}\n";
   t += band
     ? "\\end{beamercolorbox}\n"
     : gap +
-      "{\\color{deepred}\\rule{" +
+      (design ? "{\\color{tsaccent}\\rule{" : "{\\color{deepred}\\rule{") +
       (o.cover === "center" ? "0.3" : "1") +
       "\\linewidth}{0.7pt}\\par}\n";
   t +=
@@ -330,4 +427,14 @@ function makeTex(settings, templates) {
   return t + content;
 }
 if (typeof module !== "undefined")
-  module.exports = { makeTex, defaults, ranges, validate, initial };
+  module.exports = {
+    makeTex,
+    defaults,
+    ranges,
+    validate,
+    initial,
+    edition,
+    studioThemes,
+    themePreset,
+    switchTheme,
+  };

@@ -17,7 +17,8 @@ let busy = false,
   previous,
   previousResult;
 async function compile(tex) {
-  if (tex === previous) return previousResult;
+  const cacheKey = tex;
+  if (cacheKey === previous) return previousResult;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "topsight-preview-"));
   const options = {
     cwd: dir,
@@ -87,7 +88,7 @@ async function compile(tex) {
     if (/TOPSIGHT-FALLBACK-en/.test(log)) notes.push("en");
     if (/Missing character/.test(log)) notes.push("glyph");
     if (/Overfull \\[hv]box/.test(log)) notes.push("overflow");
-    previous = tex;
+    previous = cacheKey;
     previousResult = { imgs, notes, format };
     return previousResult;
   } finally {
@@ -126,16 +127,15 @@ const server = http.createServer(async (req, res) => {
     return reply(403, "");
   if (busy) return reply(429, "");
   let text = "",
-    src;
+    src,
+    model;
   try {
     for await (const chunk of req) {
-      if (text.length + chunk.length > 10000) return reply(413, "");
+      if (text.length + chunk.length > 16000) return reply(413, "");
       text += chunk.toString("latin1");
     }
-    src = makeTex(
-      JSON.parse(Buffer.from(text, "latin1").toString("utf8")),
-      templates,
-    );
+    model = JSON.parse(Buffer.from(text, "latin1").toString("utf8"));
+    src = makeTex(model, templates);
   } catch {
     return reply(400, "");
   }

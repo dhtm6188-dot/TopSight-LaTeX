@@ -11,7 +11,7 @@ function zip(files) {
   }
   for (let [name, str] of Object.entries(files)) {
     let n = bytes(name),
-      b = bytes(str),
+      b = str instanceof Uint8Array ? str : bytes(str),
       crc = -1;
     for (let v of b) {
       crc ^= v;

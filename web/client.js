@@ -12,6 +12,7 @@ const englishThemes = [
   "Singapore",
   "Pittsburgh",
   "Szeged",
+  ...studioThemes.map((d) => d.name),
 ];
 let teardown = () => {};
 function mount(settings, slot = 1, panel = 0) {
@@ -32,7 +33,7 @@ function mount(settings, slot = 1, panel = 0) {
   const cn = settings.ui === "zh",
     tr = (en, zh) => (cn ? zh : en);
   const data = englishThemes.map((name, i) => ({
-    name: cn && i < 2 ? ["经典学术", "极简白底"][i] : name,
+    name: cn ? edition(i)?.cn || ["经典学术", "极简白底"][i] || name : name,
   }));
   document.documentElement.lang = cn ? "zh-CN" : "en";
   document.title = tr(
@@ -90,10 +91,10 @@ function mount(settings, slot = 1, panel = 0) {
     else if (i === 1 && slot === 0) slot = 1;
     paint();
   }
-  let panels = ["type", "margins", "coverPane", "ai"];
+  let panels = ["type", "margins", "coverPane", "ai", "campusPane"];
   let controls = tr(
-    ["Type", "Margins", "Cover", "AI settings"],
-    ["排版", "页边距", "封面", "AI 偏好"],
+    ["Type", "Margins", "Cover", "Brief", "Colors"],
+    ["排版", "页边距", "封面", "汇报要求", "校色"],
   ).map((t, i) => button("options", t, () => choose(i)));
   let tabs = tr(
     ["Cover", "Body", "Math", "Table"],
@@ -115,31 +116,85 @@ function mount(settings, slot = 1, panel = 0) {
       return b;
     },
   );
+  let originals = !!edition(settings.theme),
+    recommend = false;
+  const canMatch = () => !!state.university;
+  const groups = [
+    tr("Originals · 6", "原创 · 6"),
+    tr("Classic · 10", "经典 · 10"),
+  ].map((name, j) =>
+    button("collections", name, () => {
+      recommend = false;
+      originals = j === 0;
+      updateGroup();
+    }),
+  );
+  const best = button("collections", tr("For you · 6", "推荐 · 6"), () => {
+    recommend = true;
+    updateGroup();
+  });
+  best.id = "recommended";
+  function updateGroup() {
+    best.hidden = !canMatch();
+    if (best.hidden) recommend = false;
+    mark(best, recommend);
+    groups.forEach((el, j) => mark(el, !recommend && originals === (j === 0)));
+    const indices = rankedThemes(state.color);
+    cards.forEach((card, i) => {
+      const rank = indices.indexOf(i);
+      card.hidden = recommend ? rank < 0 : originals !== !!edition(i);
+      card.style.order = recommend ? rank : 0;
+      card.classList.toggle("topChoice", recommend && rank === 0);
+      card.dataset.rank = recommend && rank >= 0 ? String(rank + 1) : "";
+    });
+    $("grid").classList.toggle("originals", recommend || originals);
+  }
+  function selectColour(index) {
+    if (index !== null) {
+      switchTheme(state, index);
+      $("en").value = state.en;
+    }
+    recommend = canMatch() && rankedThemes(state.color).includes(state.theme);
+    originals = !!edition(state.theme);
+    updateGroup();
+    paint();
+  }
   let cards = data.map((d, i) => {
     let b = button("grid", d.name, () => {
-      state.theme = i;
-      if (!slot && panel !== 2) slot = 1;
+      switchTheme(state, i);
+      $("en").value = state.en;
+      if (!slot && panel !== 2 && panel !== 4 && !edition(i)) slot = 1;
       paint();
     });
     let im = document.createElement("div");
     im.className = "mini";
     im.setAttribute("aria-hidden", "true");
     im.innerHTML = miniSlide(i, cn);
+    if (edition(i))
+      decorate(
+        im.firstChild,
+        i,
+        1,
+        cn ? "课堂汇报" : "Seminar",
+        cn ? "样本标准差" : "Sample variation",
+      );
     b.prepend(im);
     return b;
   });
   let dots = palette.map((c, i) => {
     let b = button("swatches", "", () => {
       state.color = c;
-      paint();
+      state.toneMode = "manual";
+      selectColour(null);
     });
     b.className = "swatch";
     b.title = tr(
-      ["Burgundy", "Academic blue", "Forest green", "Slate"],
-      ["经典深红", "学院蓝", "森林绿", "石墨灰"],
+      ["Burgundy", "Academic blue", "Forest green", "Slate", "Plum purple", "Lake blue", "Amber gold"],
+      ["经典深红", "学院蓝", "森林绿", "石墨灰", "学府紫", "湖蓝", "琥珀金"],
     )[i];
     b.setAttribute("aria-label", b.title);
     b.style.background = c;
+    b.style.setProperty("--swatch", c);
     return b;
   });
   $("swatches").insertAdjacentHTML(
@@ -152,7 +207,8 @@ function mount(settings, slot = 1, panel = 0) {
   );
   $("picker").oninput = (e) => {
     state.color = e.target.value;
-    paint();
+    state.toneMode = "manual";
+    selectColour(null);
   };
   const labels = tr(
     {
@@ -285,8 +341,28 @@ function mount(settings, slot = 1, panel = 0) {
       paint();
     };
   }
+  const tones = campusPalette({
+    get: () => state,
+    tr,
+    cn,
+    change: selectColour,
+  });
+  const campus = campusPanel({
+    tones,
+    get: () => state,
+    slot: (v) => (slot = v),
+    paint,
+    tr,
+    cn,
+    msg,
+    signal: life.signal,
+  });
   function apply(s) {
     state = { ...s };
+    campus.restore();
+    recommend = canMatch() && rankedThemes(s.color).includes(s.theme);
+    originals = !!edition(s.theme);
+    updateGroup();
     $("lock").checked = false;
     for (let k of [...Object.keys(limits), "zh", "en", "lang", "pages"])
       $(k).value = state[k];
@@ -319,11 +395,13 @@ function mount(settings, slot = 1, panel = 0) {
     p.style.fontFamily = en[o.en] + "," + zh[o.zh];
     p.style.fontSize = unit(o.body);
     p.className = "t" + i;
+    p.classList.toggle("matched", !!o.university);
     for (const [k, v] of Object.entries({
       accent: ac,
       dark: dc,
-      left: mm(o.left),
+      left: mm(o.left + (i === 11 ? 11 : 0)),
       right: mm(o.right),
+      reserve: mm(o.bottom),
       top: mm(o.top + 1),
       hs: unit(o.heading),
       lineH: o.leading,
@@ -398,6 +476,7 @@ function mount(settings, slot = 1, panel = 0) {
         "</div>" +
         foot
       : cover;
+    if (edition(i)) decorate(p, i, slot, x.foot, x.short);
     let box = $("guide");
     box.hidden = panel !== 1 || !$("showGuide").checked;
     const height = slot ? p.querySelector(".head").offsetHeight : 0;
@@ -411,7 +490,7 @@ function mount(settings, slot = 1, panel = 0) {
       " " +
       mm(slot ? o.bottom + 3.6 : 0) +
       " " +
-      mm(o.left);
+      mm(o.left + (i === 11 ? 11 : 0));
     let limit = p.clientHeight * (1 - (slot ? o.bottom + 3.6 : 0) / 90),
       block = p.querySelector(".words,.cover");
     return block.offsetTop + block.offsetHeight > limit + 2 ||
@@ -499,7 +578,17 @@ function mount(settings, slot = 1, panel = 0) {
         " slides (" +
         deckLanguage(o) +
         ").";
-    cards.forEach((b, i) => mark(b, i === o.theme));
+    tones.render();
+    cards.forEach((b, i) => {
+      mark(b, i === o.theme);
+      let [a, d] = ink(
+        o.toneMode === "theme" && o.color === themePreset(o.theme).color
+          ? themePreset(i).color
+          : o.color,
+      );
+      b.style.setProperty("--accent", a);
+      b.style.setProperty("--dark", d);
+    });
     $("grid").style.setProperty("--accent", ac);
     $("grid").style.setProperty("--dark", dc);
     $("warning").textContent = quick();
@@ -559,7 +648,15 @@ function mount(settings, slot = 1, panel = 0) {
     a.download = name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-    msg(tr("Ready: ", "已准备好 ") + name);
+    if ($("dlg").open) $("dlg").close();
+    msg(
+      name.endsWith(".txt")
+        ? tr(
+            "Send this TXT file and your material to your AI.",
+            "把下载的 TXT 和论文一起发给 AI 即可。",
+          )
+        : tr("Ready: ", "已准备好 ") + name,
+    );
   }
   function requirements(o, skill) {
     if (!cn) return englishInstructions(o, skill, data[o.theme].name);
@@ -576,7 +673,7 @@ function mount(settings, slot = 1, panel = 0) {
       "2. " +
         (skill
           ? "从 [模板](assets/main.tex) 复制到任务目录，不要覆盖 Skill 内的文件。"
-          : "编辑所附 main.tex。") +
+          : "把本文件末尾的完整 LaTeX 源码保存为 main.tex 并以它为模板。") +
         "保留 END STYLE 之前的导言区及 LOCKED COVER 中的封面排版。使用「" +
         data[o.theme].name +
         "」版式和主题色 " +
@@ -598,8 +695,8 @@ function mount(settings, slot = 1, panel = 0) {
     )
       throw Error(
         tr(
-          "In AI settings, use a lowercase skill name with letters, digits and single hyphens.",
-          "请在 AI 偏好里设置以小写字母开头的英文名称，可包含数字和单个短横线。",
+          "Under Brief, use a lowercase skill name with letters, digits and single hyphens.",
+          "请在「汇报要求」中设置以小写字母开头的英文名称，可包含数字和单个短横线。",
         ),
       );
     const text = !cn
@@ -645,58 +742,63 @@ function mount(settings, slot = 1, panel = 0) {
       try {
         await fn(validate(state));
       } catch (e) {
-        msg(userError(e, cn));
+        if ($("dlg").open) {
+          $("exportError").hidden = false;
+          $("exportError").textContent = userError(e, cn);
+        } else msg(userError(e, cn));
       }
     };
   }
-  action("save", (o) => download("template.json", JSON.stringify(o, null, 2)));
+  action("save", (o) =>
+    download("TopSight-draft.json", JSON.stringify(o, null, 2)),
+  );
   action("tex", (o) => download("main.tex", makeTex(o, fragments)));
-  action("zip", (o) =>
+  action("aiFile", (o) =>
     download(
-      "TopSight-Beamer.zip",
-      zip({
-        "main.tex": makeTex(o, fragments),
-        "AI.md": requirements(o, false),
-        "template.json": JSON.stringify(o, null, 2),
-      }),
+      "TopSight-AI.txt",
+      [
+        requirements(o, false),
+        "",
+        "----- main.tex -----",
+        makeTex(o, fragments),
+      ].join("\n"),
     ),
   );
   action("skill", skillPack);
-  action("copy", async (o) => {
-    let s = requirements(o, false);
-    try {
-      await navigator.clipboard.writeText(s);
-      msg(
-        tr(
-          "Copied. Send this with main.tex and your source material.",
-          "已复制。把提示词与 main.tex、材料一起发送。",
-        ),
-      );
-    } catch {
-      $("prompt").value = s;
-      $("dlg").showModal();
-      $("prompt").select();
-    }
-  });
+  $("export").onclick = () => {
+    $("exportError").hidden = true;
+    $("dlg").showModal();
+  };
   $("close").onclick = () => $("dlg").close();
+  $("dlg").onclick = (e) => {
+    const r = $("dlg").getBoundingClientRect();
+    if (
+      e.target === $("dlg") &&
+      (e.clientX < r.left ||
+        e.clientX > r.right ||
+        e.clientY < r.top ||
+        e.clientY > r.bottom)
+    )
+      $("dlg").close();
+  };
   $("load").onclick = () => $("file").click();
   $("file").onchange = async (e) => {
     try {
       let f = e.target.files[0];
       if (!f) return;
-      if (f.size > 12000) throw Error();
+      if (f.size > 3020000) throw Error();
       const v = validate(JSON.parse(await f.text()));
       if (v.ui !== state.ui) {
         mount(v, slot, panel);
         return;
       }
       apply(v);
-      msg(tr("Template loaded", "已导入模板配置"));
+      msg(tr("Draft opened", "已打开草稿"));
     } catch {
       msg(
         tr(
-          "Choose a template.json exported by Beamer Studio.",
-          "请选择工坊导出的有效 template.json",
+          "Choose a draft saved by Beamer Studio.",
+          "请打开工坊保存的草稿或旧版配置文件。",
         ),
       );
     } finally {
@@ -733,8 +835,40 @@ function mount(settings, slot = 1, panel = 0) {
     .addEventListener("pointerdown", () => body.classList.remove("editing"));
   apply(state);
 }
-mount(
-  initial(
-    new URLSearchParams(location.search).get("lang") === "zh" ? "zh" : "en",
-  ),
-);
+function decorate(p, i, slot, foot, short) {
+  p.classList.add("original");
+  const n = String(slot + 1).padStart(2, "0");
+  const add = (node, name, text) => {
+    let el = document.createElement("div");
+    el.className = name;
+    el.textContent = text;
+    node.append(el);
+    return el;
+  };
+  if (i === 11) {
+    const rail = add(p, "rail", "");
+    add(rail, "number", n);
+    add(rail, "vertical", foot);
+  }
+  if (!slot) return;
+  let head = p.querySelector(".head"),
+    bar = p.querySelector(".foot");
+  bar.className = "foot";
+  bar.children[0].textContent = foot;
+  bar.children[1].textContent = short;
+  bar.children[2].textContent = n + " / 4";
+  if (i === 10) {
+    let row = add(head, "mast", "");
+    add(row, "", foot);
+    add(row, "", short);
+    head.prepend(row);
+    bar.children[2].textContent = "—   " + n + "   —";
+  }
+  if (i === 13) add(head, "ornament", "◆");
+  if (i === 14) head.dataset.n = n;
+}
+const params = new URLSearchParams(location.search);
+const start = initial(params.get("lang") === "zh" ? "zh" : "en");
+const opening = studioThemes.findIndex((d) => d.id === params.get("design"));
+switchTheme(start, opening < 0 ? 10 : opening + 10);
+mount(start, 1, 0);

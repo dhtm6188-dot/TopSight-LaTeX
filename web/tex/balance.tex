@@ -1,0 +1,9 @@
+% Balance: centered title, twin hairlines and a small lozenge.
+\renewcommand{\TSheader}{%
+ \vspace*{4mm}%
+ {\centering\color{darkred}\TShead}
+ \vskip1.2mm%
+ \hbox to \dimexpr\paperwidth-\TSleft-\TSright\relax{\hfil\color{tsaccent}%
+ \rule[.38ex]{17mm}{.35pt}\hskip2mm\raisebox{.05ex}{\rotatebox{45}{\rule{1.15mm}{1.15mm}}}\hskip2mm\rule[.38ex]{17mm}{.35pt}\hfil}%
+}
+\renewcommand{\TSfoot}{\hbox to 0pt{\footerleft\hss}\hfill{\color{tsaccent}\TSpage}\hfill\hbox to 0pt{\hss\footermid}}

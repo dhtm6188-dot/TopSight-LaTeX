@@ -1,0 +1,11 @@
+% Folio: running head, serif display line, warm paper.
+\definecolor{tsbase}{HTML}{FBF8F0}
+\renewcommand{\TSheader}{%
+  \vspace*{3mm}%
+  {\TSsmall\color{tsaccent}\footerleft\hfill\footermid\par}%
+  \vskip1.2mm{\color{tsaccent}\hrule height .45pt}\vskip2.3mm%
+  {\usebeamerfont{frametitle}\rmfamily\bfseries\strut\insertframetitle\strut\par}%
+}
+\renewcommand{\TSfoot}{\hfill\color{tsaccent}\rule[.4ex]{6mm}{.35pt}\quad\TSnum\quad\rule[.4ex]{6mm}{.35pt}\hfill}
+\renewcommand{\TSart}{\draw[deepred!25!tsbase,line width=.3pt] (0,2) -- (160,2);}
+\renewcommand{\TScover}{\rmfamily}

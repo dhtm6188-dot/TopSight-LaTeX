@@ -1,0 +1,1161 @@
+[
+  {
+    "id": "pku",
+    "zh": "北京大学",
+    "en": "Peking University",
+    "alias": "北大 beijingdaxue bjdx",
+    "key985": true,
+    "tone": {
+      "hex": "#891518"
+    }
+  },
+  {
+    "id": "ruc",
+    "zh": "中国人民大学",
+    "en": "Renmin University of China",
+    "alias": "人大 中国人大 zhongguorenmindaxue zgrmdx",
+    "key985": true,
+    "tone": {
+      "hex": "#ae0b2a",
+      "cn": "人大红",
+      "en": "RUC red",
+      "ref": "https://www.ruc.edu.cn/xuexiaobiaozhi1924747550510977025.html"
+    }
+  },
+  {
+    "id": "tsinghua",
+    "zh": "清华大学",
+    "en": "Tsinghua University",
+    "alias": "清华 THU qinghuadaxue qhdx",
+    "key985": true,
+    "tone": {
+      "hex": "#660874",
+      "cn": "清华紫",
+      "en": "Tsinghua purple",
+      "ref": "https://vi.tsinghua.edu.cn/gk/xxbz/scgf/bzs.htm"
+    }
+  },
+  {
+    "id": "bjtu",
+    "zh": "北京交通大学",
+    "en": "Beijing Jiaotong University",
+    "alias": "北交大 beijingjiaotongdaxue bjjtdx",
+    "key985": false,
+    "tone": {
+      "hex": "#003690",
+      "cn": "交大蓝",
+      "en": "BJTU blue",
+      "ref": "https://www.bjtu.edu.cn/xxgk/xxbz/861040a4de304821bf2469a0f67d148b.htm"
+    }
+  },
+  {
+    "id": "bjut",
+    "zh": "北京工业大学",
+    "en": "Beijing University of Technology",
+    "alias": "北工大 beijinggongyedaxue bjgydx",
+    "key985": false,
+    "tone": {
+      "hex": "#019ec7"
+    }
+  },
+  {
+    "id": "buaa",
+    "zh": "北京航空航天大学",
+    "en": "Beihang University",
+    "alias": "北航 Beihang beijinghangkonghangtiandaxue bjhkhtdx",
+    "key985": true,
+    "tone": {
+      "hex": "#065094"
+    }
+  },
+  {
+    "id": "bit",
+    "zh": "北京理工大学",
+    "en": "Beijing Institute of Technology",
+    "alias": "北理 北理工 beijingligongdaxue bjlgdx",
+    "key985": true,
+    "tone": {
+      "hex": "#a83311"
+    }
+  },
+  {
+    "id": "ustb",
+    "zh": "北京科技大学",
+    "en": "University of Science and Technology Beijing",
+    "alias": "北科大 北科 beijingkejidaxue bjkjdx",
+    "key985": false,
+    "tone": {
+      "hex": "#0a5f9a"
+    }
+  },
+  {
+    "id": "buct",
+    "zh": "北京化工大学",
+    "en": "Beijing University of Chemical Technology",
+    "alias": "北化 beijinghuagongdaxue bjhgdx",
+    "key985": false,
+    "tone": {
+      "hex": "#25525a"
+    }
+  },
+  {
+    "id": "bupt",
+    "zh": "北京邮电大学",
+    "en": "Beijing University of Posts and Telecommunications",
+    "alias": "北邮 beijingyoudiandaxue bjyddx",
+    "key985": false,
+    "tone": {
+      "hex": "#023a89"
+    }
+  },
+  {
+    "id": "cau",
+    "zh": "中国农业大学",
+    "en": "China Agricultural University",
+    "alias": "中国农大 中农 zhongguonongyedaxue zgnydx",
+    "key985": true,
+    "tone": {
+      "hex": "#0e893f"
+    }
+  },
+  {
+    "id": "bjfu",
+    "zh": "北京林业大学",
+    "en": "Beijing Forestry University",
+    "alias": "北林 beijinglinyedaxue bjlydx",
+    "key985": false,
+    "tone": {
+      "hex": "#15583c"
+    }
+  },
+  {
+    "id": "bucm",
+    "zh": "北京中医药大学",
+    "en": "Beijing University of Chinese Medicine",
+    "alias": "北中医 beijingzhongyiyaodaxue bjzyydx",
+    "key985": false,
+    "tone": {
+      "hex": "#dc230d"
+    }
+  },
+  {
+    "id": "bnu",
+    "zh": "北京师范大学",
+    "en": "Beijing Normal University",
+    "alias": "北师大 beijingshifandaxue bjsfdx",
+    "key985": true,
+    "tone": {
+      "hex": "#0952a8"
+    }
+  },
+  {
+    "id": "bfsu",
+    "zh": "北京外国语大学",
+    "en": "Beijing Foreign Studies University",
+    "alias": "北外 beijingwaiguoyudaxue bjwgydx",
+    "key985": false,
+    "tone": {
+      "hex": "#fcdd00"
+    }
+  },
+  {
+    "id": "cuc",
+    "zh": "中国传媒大学",
+    "en": "Communication University of China",
+    "alias": "中传 zhongguochuanmeidaxue zgcmdx",
+    "key985": false,
+    "tone": {
+      "hex": "#c5b54f"
+    }
+  },
+  {
+    "id": "cufe",
+    "zh": "中央财经大学",
+    "en": "Central University of Finance and Economics",
+    "alias": "中财 央财 中央财大 zhongyangcaijingdaxue zycjdx",
+    "key985": false,
+    "tone": {
+      "hex": "#19406a"
+    }
+  },
+  {
+    "id": "uibe",
+    "zh": "对外经济贸易大学",
+    "en": "University of International Business and Economics",
+    "alias": "贸大 对外经贸 duiwaijingjimaoyidaxue dwjjmydx",
+    "key985": false,
+    "tone": {
+      "hex": "#070475"
+    }
+  },
+  {
+    "id": "bsu",
+    "zh": "北京体育大学",
+    "en": "Beijing Sport University",
+    "alias": "北体 beijingtiyudaxue bjtydx",
+    "key985": false,
+    "tone": {
+      "hex": "#e92305"
+    }
+  },
+  {
+    "id": "ccom",
+    "zh": "中央音乐学院",
+    "en": "Central Conservatory of Music",
+    "alias": "央音 zhongyangyinyuexueyuan zyyyxy",
+    "key985": false,
+    "tone": {
+      "hex": "#8e0030"
+    }
+  },
+  {
+    "id": "muc",
+    "zh": "中央民族大学",
+    "en": "Minzu University of China",
+    "alias": "中央民大 zhongyangminzudaxue zymzdx",
+    "key985": true,
+    "tone": {
+      "hex": "#960d1e",
+      "suggested": true
+    }
+  },
+  {
+    "id": "cupl",
+    "zh": "中国政法大学",
+    "en": "China University of Political Science and Law",
+    "alias": "法大 中国政法 zhongguozhengfadaxue zgzfdx",
+    "key985": false,
+    "tone": {
+      "hex": "#8e1619"
+    }
+  },
+  {
+    "id": "ncepu",
+    "zh": "华北电力大学",
+    "en": "North China Electric Power University",
+    "alias": "华电 华北电力大学保定 huabeidianlidaxue hbdldx",
+    "key985": false,
+    "tone": {
+      "hex": "#005ba2"
+    }
+  },
+  {
+    "id": "nankai",
+    "zh": "南开大学",
+    "en": "Nankai University",
+    "alias": "南开 NKU nankaidaxue nkdx",
+    "key985": true,
+    "tone": {
+      "hex": "#750645"
+    }
+  },
+  {
+    "id": "tju",
+    "zh": "天津大学",
+    "en": "Tianjin University",
+    "alias": "天大 tianjindaxue tjdx",
+    "key985": true,
+    "tone": {
+      "hex": "#044582"
+    }
+  },
+  {
+    "id": "tmu",
+    "zh": "天津医科大学",
+    "en": "Tianjin Medical University",
+    "alias": "天医 tianjinyikedaxue tjykdx",
+    "key985": false,
+    "tone": {
+      "hex": "#7e1e1a"
+    }
+  },
+  {
+    "id": "hebut",
+    "zh": "河北工业大学",
+    "en": "Hebei University of Technology",
+    "alias": "河工大 hebeigongyedaxue hbgydx",
+    "key985": false,
+    "tone": {
+      "hex": "#0610d4"
+    }
+  },
+  {
+    "id": "tyut",
+    "zh": "太原理工大学",
+    "en": "Taiyuan University of Technology",
+    "alias": "太原理工 太理 taiyuanligongdaxue tylgdx",
+    "key985": false,
+    "tone": {
+      "hex": "#035aad"
+    }
+  },
+  {
+    "id": "imu",
+    "zh": "内蒙古大学",
+    "en": "Inner Mongolia University",
+    "alias": "内大 neimenggudaxue nmgdx",
+    "key985": false,
+    "tone": {
+      "hex": "#080857"
+    }
+  },
+  {
+    "id": "lnu",
+    "zh": "辽宁大学",
+    "en": "Liaoning University",
+    "alias": "辽大 liaoningdaxue lndx",
+    "key985": false,
+    "tone": {
+      "hex": "#e5cc4d"
+    }
+  },
+  {
+    "id": "dlut",
+    "zh": "大连理工大学",
+    "en": "Dalian University of Technology",
+    "alias": "大工 DUT dalianligongdaxue dllgdx",
+    "key985": true,
+    "tone": {
+      "hex": "#03a5e8"
+    }
+  },
+  {
+    "id": "neu",
+    "zh": "东北大学",
+    "en": "Northeastern University",
+    "alias": "东大 东北大学秦皇岛 dongbeidaxue dbdx",
+    "key985": true,
+    "tone": {
+      "hex": "#2d468f"
+    }
+  },
+  {
+    "id": "dlmu",
+    "zh": "大连海事大学",
+    "en": "Dalian Maritime University",
+    "alias": "大连海事 大连海事大学 dalianhaishidaxue dlhsdx",
+    "key985": false,
+    "tone": {
+      "hex": "#02357b"
+    }
+  },
+  {
+    "id": "jlu",
+    "zh": "吉林大学",
+    "en": "Jilin University",
+    "alias": "吉大 jilindaxue jldx",
+    "key985": true,
+    "tone": {
+      "hex": "#0523b9"
+    }
+  },
+  {
+    "id": "ybu",
+    "zh": "延边大学",
+    "en": "Yanbian University",
+    "alias": "延大 yanbiandaxue ybdx",
+    "key985": false,
+    "tone": {
+      "hex": "#459e47"
+    }
+  },
+  {
+    "id": "nenu",
+    "zh": "东北师范大学",
+    "en": "Northeast Normal University",
+    "alias": "东北师大 东师 dongbeishifandaxue dbsfdx",
+    "key985": false,
+    "tone": {
+      "hex": "#425b8c"
+    }
+  },
+  {
+    "id": "hit",
+    "zh": "哈尔滨工业大学",
+    "en": "Harbin Institute of Technology",
+    "alias": "哈工大 深圳 威海 哈尔滨工业大学深圳 哈尔滨工业大学威海 haerbingongyedaxue hebgydx",
+    "key985": true,
+    "tone": {
+      "hex": "#106386"
+    }
+  },
+  {
+    "id": "hrbeu",
+    "zh": "哈尔滨工程大学",
+    "en": "Harbin Engineering University",
+    "alias": "哈工程 HEU haerbingongchengdaxue hebgcdx",
+    "key985": false,
+    "tone": {
+      "hex": "#13039e"
+    }
+  },
+  {
+    "id": "neau",
+    "zh": "东北农业大学",
+    "en": "Northeast Agricultural University",
+    "alias": "东北农大 dongbeinongyedaxue dbnydx",
+    "key985": false,
+    "tone": {
+      "hex": "#ef7617"
+    }
+  },
+  {
+    "id": "nefu",
+    "zh": "东北林业大学",
+    "en": "Northeast Forestry University",
+    "alias": "东北林大 dongbeilinyedaxue dblydx",
+    "key985": false,
+    "tone": {
+      "hex": "#028f13"
+    }
+  },
+  {
+    "id": "fudan",
+    "zh": "复旦大学",
+    "en": "Fudan University",
+    "alias": "复旦 FDU fudandaxue fddx",
+    "key985": true,
+    "tone": {
+      "hex": "#0e419c",
+      "cn": "复旦蓝",
+      "en": "Fudan blue",
+      "ref": "https://www.fudan.edu.cn/452/list.psp",
+      "alt": {
+        "hex": "#cc1a1a",
+        "cn": "复旦红",
+        "en": "Fudan red"
+      }
+    }
+  },
+  {
+    "id": "tongji",
+    "zh": "同济大学",
+    "en": "Tongji University",
+    "alias": "同济 TJU tongjidaxue tjdx",
+    "key985": true,
+    "tone": {
+      "hex": "#062c9e"
+    }
+  },
+  {
+    "id": "sjtu",
+    "zh": "上海交通大学",
+    "en": "Shanghai Jiao Tong University",
+    "alias": "上海交大 上交 上交大 shanghaijiaotongdaxue shjtdx",
+    "key985": true,
+    "tone": {
+      "hex": "#122f7d"
+    }
+  },
+  {
+    "id": "ecust",
+    "zh": "华东理工大学",
+    "en": "East China University of Science and Technology",
+    "alias": "华理 huadongligongdaxue hdlgdx",
+    "key985": false,
+    "tone": {
+      "hex": "#015d98"
+    }
+  },
+  {
+    "id": "dhu",
+    "zh": "东华大学",
+    "en": "Donghua University",
+    "alias": "东华 donghuadaxue dhdx",
+    "key985": false,
+    "tone": {
+      "hex": "#b70b11"
+    }
+  },
+  {
+    "id": "ecnu",
+    "zh": "华东师范大学",
+    "en": "East China Normal University",
+    "alias": "华东师大 华师大 huadongshifandaxue hdsfdx",
+    "key985": true,
+    "tone": {
+      "hex": "#ba0135"
+    }
+  },
+  {
+    "id": "shisu",
+    "zh": "上海外国语大学",
+    "en": "Shanghai International Studies University",
+    "alias": "上外 SISU shanghaiwaiguoyudaxue shwgydx",
+    "key985": false,
+    "tone": {
+      "hex": "#035da0"
+    }
+  },
+  {
+    "id": "sufe",
+    "zh": "上海财经大学",
+    "en": "Shanghai University of Finance and Economics",
+    "alias": "上财 上海财大 shanghaicaijingdaxue shcjdx",
+    "key985": false,
+    "tone": {
+      "hex": "#d21813"
+    }
+  },
+  {
+    "id": "shu",
+    "zh": "上海大学",
+    "en": "Shanghai University",
+    "alias": "上大 shanghaidaxue shdx",
+    "key985": false,
+    "tone": {
+      "hex": "#2d3e97"
+    }
+  },
+  {
+    "id": "smmu",
+    "zh": "第二军医大学",
+    "en": "Naval Medical University",
+    "alias": "海军军医大学 二军大 dierjunyidaxue dejydx",
+    "key985": false,
+    "tone": {
+      "hex": "#184c7a",
+      "suggested": true
+    }
+  },
+  {
+    "id": "nju",
+    "zh": "南京大学",
+    "en": "Nanjing University",
+    "alias": "南大 nanjingdaxue njdx",
+    "key985": true,
+    "tone": {
+      "hex": "#6d0f6b"
+    }
+  },
+  {
+    "id": "suda",
+    "zh": "苏州大学",
+    "en": "Soochow University",
+    "alias": "苏大 suzhoudaxue szdx",
+    "key985": false,
+    "tone": {
+      "hex": "#ab2931"
+    }
+  },
+  {
+    "id": "seu",
+    "zh": "东南大学",
+    "en": "Southeast University",
+    "alias": "东大 东南 dongnandaxue dndx",
+    "key985": true,
+    "tone": {
+      "hex": "#fcd708"
+    }
+  },
+  {
+    "id": "nuaa",
+    "zh": "南京航空航天大学",
+    "en": "Nanjing University of Aeronautics and Astronautics",
+    "alias": "南航 nanjinghangkonghangtiandaxue njhkhtdx",
+    "key985": false,
+    "tone": {
+      "hex": "#20396f"
+    }
+  },
+  {
+    "id": "njust",
+    "zh": "南京理工大学",
+    "en": "Nanjing University of Science and Technology",
+    "alias": "南理工 nanjingligongdaxue njlgdx",
+    "key985": false,
+    "tone": {
+      "hex": "#d1600b"
+    }
+  },
+  {
+    "id": "cumt",
+    "zh": "中国矿业大学",
+    "en": "China University of Mining and Technology",
+    "alias": "矿大 中国矿大 徐州 北京 CUMTB 中国矿业大学北京 zhongguokuangyedaxue zgkydx",
+    "key985": false,
+    "tone": {
+      "hex": "#274170"
+    }
+  },
+  {
+    "id": "hhu",
+    "zh": "河海大学",
+    "en": "Hohai University",
+    "alias": "河海 hehaidaxue hhdx",
+    "key985": false,
+    "tone": {
+      "hex": "#0977bf"
+    }
+  },
+  {
+    "id": "jiangnan",
+    "zh": "江南大学",
+    "en": "Jiangnan University",
+    "alias": "江大 JNU jiangnandaxue jndx",
+    "key985": false,
+    "tone": {
+      "hex": "#265b83"
+    }
+  },
+  {
+    "id": "njau",
+    "zh": "南京农业大学",
+    "en": "Nanjing Agricultural University",
+    "alias": "南农 南农大 nanjingnongyedaxue njnydx",
+    "key985": false,
+    "tone": {
+      "hex": "#c5ad32"
+    }
+  },
+  {
+    "id": "cpu",
+    "zh": "中国药科大学",
+    "en": "China Pharmaceutical University",
+    "alias": "中国药大 zhongguoyaokedaxue zgykdx",
+    "key985": false,
+    "tone": {
+      "hex": "#458675"
+    }
+  },
+  {
+    "id": "njnu",
+    "zh": "南京师范大学",
+    "en": "Nanjing Normal University",
+    "alias": "南师大 NNU nanjingshifandaxue njsfdx",
+    "key985": false,
+    "tone": {
+      "hex": "#016942"
+    }
+  },
+  {
+    "id": "zju",
+    "zh": "浙江大学",
+    "en": "Zhejiang University",
+    "alias": "浙大 zhejiangdaxue zjdx",
+    "key985": true,
+    "tone": {
+      "hex": "#003f88",
+      "cn": "求是蓝",
+      "en": "ZJU blue",
+      "ref": "https://www.zju.edu.cn/english/2023/0323/c74903a2732011/page.htm",
+      "alt": {
+        "hex": "#b01f24",
+        "cn": "创新红",
+        "en": "Innovation red"
+      }
+    }
+  },
+  {
+    "id": "ahu",
+    "zh": "安徽大学",
+    "en": "Anhui University",
+    "alias": "安大 anhuidaxue ahdx",
+    "key985": false,
+    "tone": {
+      "hex": "#2f3574"
+    }
+  },
+  {
+    "id": "ustc",
+    "zh": "中国科学技术大学",
+    "en": "University of Science and Technology of China",
+    "alias": "中国科大 中科大 zhongguokexuejishudaxue zgkxjsdx",
+    "key985": true,
+    "tone": {
+      "hex": "#04489b"
+    }
+  },
+  {
+    "id": "hfut",
+    "zh": "合肥工业大学",
+    "en": "Hefei University of Technology",
+    "alias": "合工大 hefeigongyedaxue hfgydx",
+    "key985": false,
+    "tone": {
+      "hex": "#931e22"
+    }
+  },
+  {
+    "id": "xmu",
+    "zh": "厦门大学",
+    "en": "Xiamen University",
+    "alias": "厦大 xiamendaxue xmdx",
+    "key985": true,
+    "tone": {
+      "hex": "#003c78",
+      "suggested": true
+    }
+  },
+  {
+    "id": "fzu",
+    "zh": "福州大学",
+    "en": "Fuzhou University",
+    "alias": "福大 fuzhoudaxue fzdx",
+    "key985": false,
+    "tone": {
+      "hex": "#c30e13"
+    }
+  },
+  {
+    "id": "ncu",
+    "zh": "南昌大学",
+    "en": "Nanchang University",
+    "alias": "南昌大 nanchangdaxue ncdx",
+    "key985": false,
+    "tone": {
+      "hex": "#04036c"
+    }
+  },
+  {
+    "id": "sdu",
+    "zh": "山东大学",
+    "en": "Shandong University",
+    "alias": "山大 山东大学威海 shandongdaxue sddx",
+    "key985": true,
+    "tone": {
+      "hex": "#7b0406"
+    }
+  },
+  {
+    "id": "ouc",
+    "zh": "中国海洋大学",
+    "en": "Ocean University of China",
+    "alias": "中国海大 海大 zhongguohaiyangdaxue zghydx",
+    "key985": true,
+    "tone": {
+      "hex": "#1d86ca"
+    }
+  },
+  {
+    "id": "upc",
+    "zh": "中国石油大学",
+    "en": "China University of Petroleum",
+    "alias": "石大 中国石油大学华东 中国石油大学北京 中石大 CUP CUPB zhongguoshiyoudaxue zgsydx",
+    "key985": false,
+    "tone": {
+      "hex": "#060f52"
+    }
+  },
+  {
+    "id": "zzu",
+    "zh": "郑州大学",
+    "en": "Zhengzhou University",
+    "alias": "郑大 zhengzhoudaxue zzdx",
+    "key985": false,
+    "tone": {
+      "hex": "#fc0701"
+    }
+  },
+  {
+    "id": "whu",
+    "zh": "武汉大学",
+    "en": "Wuhan University",
+    "alias": "武大 wuhandaxue whdx",
+    "key985": true,
+    "tone": {
+      "hex": "#002554",
+      "cn": "珞珈蓝",
+      "en": "Luojia blue",
+      "ref": "https://www.whu.edu.cn/xxgk/wdbs.htm",
+      "alt": {
+        "hex": "#115740",
+        "cn": "珞珈绿",
+        "en": "Luojia green"
+      }
+    }
+  },
+  {
+    "id": "hust",
+    "zh": "华中科技大学",
+    "en": "Huazhong University of Science and Technology",
+    "alias": "华科 华中大 华科大 huazhongkejidaxue hzkjdx",
+    "key985": true,
+    "tone": {
+      "hex": "#09509a"
+    }
+  },
+  {
+    "id": "cug",
+    "zh": "中国地质大学",
+    "en": "China University of Geosciences",
+    "alias": "地大 中国地质大学武汉 中国地质大学北京 CUGB zhongguodizhidaxue zgdzdx",
+    "key985": false,
+    "tone": {
+      "hex": "#3b81c5"
+    }
+  },
+  {
+    "id": "whut",
+    "zh": "武汉理工大学",
+    "en": "Wuhan University of Technology",
+    "alias": "武理 WUT wuhanligongdaxue whlgdx",
+    "key985": false,
+    "tone": {
+      "hex": "#024098"
+    }
+  },
+  {
+    "id": "hzau",
+    "zh": "华中农业大学",
+    "en": "Huazhong Agricultural University",
+    "alias": "华中农大 华农 huazhongnongyedaxue hznydx",
+    "key985": false,
+    "tone": {
+      "hex": "#076d34"
+    }
+  },
+  {
+    "id": "ccnu",
+    "zh": "华中师范大学",
+    "en": "Central China Normal University",
+    "alias": "华中师大 华师 huazhongshifandaxue hzsfdx",
+    "key985": false,
+    "tone": {
+      "hex": "#025869"
+    }
+  },
+  {
+    "id": "zuel",
+    "zh": "中南财经政法大学",
+    "en": "Zhongnan University of Economics and Law",
+    "alias": "中南财大 中南财 中南大 中南财经 zhongnancaijingzhengfadaxue zncjzfdx",
+    "key985": false,
+    "tone": {
+      "hex": "#056aa5"
+    }
+  },
+  {
+    "id": "hnu",
+    "zh": "湖南大学",
+    "en": "Hunan University",
+    "alias": "湖大 hunandaxue hndx",
+    "key985": true,
+    "tone": {
+      "hex": "#8a6526"
+    }
+  },
+  {
+    "id": "csu",
+    "zh": "中南大学",
+    "en": "Central South University",
+    "alias": "中南 zhongnandaxue zndx",
+    "key985": true,
+    "tone": {
+      "hex": "#1a639a"
+    }
+  },
+  {
+    "id": "hunnu",
+    "zh": "湖南师范大学",
+    "en": "Hunan Normal University",
+    "alias": "湖南师大 hunanshifandaxue hnsfdx",
+    "key985": false,
+    "tone": {
+      "hex": "#02539a"
+    }
+  },
+  {
+    "id": "nudt",
+    "zh": "国防科学技术大学",
+    "en": "National University of Defense Technology",
+    "alias": "国防科技大学 国防科大 guofangkexuejishudaxue gfkxjsdx",
+    "key985": true,
+    "tone": {
+      "hex": "#245747",
+      "suggested": true
+    }
+  },
+  {
+    "id": "sysu",
+    "zh": "中山大学",
+    "en": "Sun Yat-sen University",
+    "alias": "中大 中山 zhongshandaxue zsdx",
+    "key985": true,
+    "tone": {
+      "hex": "#085824"
+    }
+  },
+  {
+    "id": "jnu",
+    "zh": "暨南大学",
+    "en": "Jinan University",
+    "alias": "暨大 jinandaxue jndx",
+    "key985": false,
+    "tone": {
+      "hex": "#015d6c"
+    }
+  },
+  {
+    "id": "scut",
+    "zh": "华南理工大学",
+    "en": "South China University of Technology",
+    "alias": "华工 华南理工 huananligongdaxue hnlgdx",
+    "key985": true,
+    "tone": {
+      "hex": "#347cbb"
+    }
+  },
+  {
+    "id": "scnu",
+    "zh": "华南师范大学",
+    "en": "South China Normal University",
+    "alias": "华南师大 华师 huananshifandaxue hnsfdx",
+    "key985": false,
+    "tone": {
+      "hex": "#0a3973"
+    }
+  },
+  {
+    "id": "gxu",
+    "zh": "广西大学",
+    "en": "Guangxi University",
+    "alias": "西大 广西大 guangxidaxue gxdx",
+    "key985": false,
+    "tone": {
+      "hex": "#d8322f"
+    }
+  },
+  {
+    "id": "hainanu",
+    "zh": "海南大学",
+    "en": "Hainan University",
+    "alias": "海大 海南大学 hainandaxue hndx",
+    "key985": false,
+    "tone": {
+      "hex": "#134c8b"
+    }
+  },
+  {
+    "id": "scu",
+    "zh": "四川大学",
+    "en": "Sichuan University",
+    "alias": "川大 sichuandaxue scdx",
+    "key985": true,
+    "tone": {
+      "hex": "#e41213"
+    }
+  },
+  {
+    "id": "swjtu",
+    "zh": "西南交通大学",
+    "en": "Southwest Jiaotong University",
+    "alias": "西南交大 西交 xinanjiaotongdaxue xnjtdx",
+    "key985": false,
+    "tone": {
+      "hex": "#126899"
+    }
+  },
+  {
+    "id": "uestc",
+    "zh": "电子科技大学",
+    "en": "University of Electronic Science and Technology of China",
+    "alias": "成电 电子科大 dianzikejidaxue dzkjdx",
+    "key985": true,
+    "tone": {
+      "hex": "#005ca3"
+    }
+  },
+  {
+    "id": "sicau",
+    "zh": "四川农业大学",
+    "en": "Sichuan Agricultural University",
+    "alias": "川农 川农大 sichuannongyedaxue scnydx",
+    "key985": false,
+    "tone": {
+      "hex": "#166247",
+      "suggested": true
+    }
+  },
+  {
+    "id": "swufe",
+    "zh": "西南财经大学",
+    "en": "Southwestern University of Finance and Economics",
+    "alias": "西财 西南财大 西南财 xinancaijingdaxue xncjdx",
+    "key985": false,
+    "tone": {
+      "hex": "#1a61f4"
+    }
+  },
+  {
+    "id": "cqu",
+    "zh": "重庆大学",
+    "en": "Chongqing University",
+    "alias": "重大 chongqingdaxue cqdx",
+    "key985": true,
+    "tone": {
+      "hex": "#0670d8"
+    }
+  },
+  {
+    "id": "swu",
+    "zh": "西南大学",
+    "en": "Southwest University",
+    "alias": "西大 西南大 xinandaxue xndx",
+    "key985": false,
+    "tone": {
+      "hex": "#0345cb"
+    }
+  },
+  {
+    "id": "gzu",
+    "zh": "贵州大学",
+    "en": "Guizhou University",
+    "alias": "贵大 guizhoudaxue gzdx",
+    "key985": false,
+    "tone": {
+      "hex": "#a92d14"
+    }
+  },
+  {
+    "id": "ynu",
+    "zh": "云南大学",
+    "en": "Yunnan University",
+    "alias": "云大 yunnandaxue yndx",
+    "key985": false,
+    "tone": {
+      "hex": "#1c247b"
+    }
+  },
+  {
+    "id": "utibet",
+    "zh": "西藏大学",
+    "en": "Tibet University",
+    "alias": "藏大 xizangdaxue xzdx",
+    "key985": false,
+    "tone": {
+      "hex": "#facc07"
+    }
+  },
+  {
+    "id": "nwu",
+    "zh": "西北大学",
+    "en": "Northwest University",
+    "alias": "西北大 西大 xibeidaxue xbdx",
+    "key985": false,
+    "tone": {
+      "hex": "#c3110c"
+    }
+  },
+  {
+    "id": "xjtu",
+    "zh": "西安交通大学",
+    "en": "Xi'an Jiaotong University",
+    "alias": "西交大 西交 西安交大 xianjiaotongdaxue xajtdx",
+    "key985": true,
+    "tone": {
+      "hex": "#d21d16"
+    }
+  },
+  {
+    "id": "nwpu",
+    "zh": "西北工业大学",
+    "en": "Northwestern Polytechnical University",
+    "alias": "西工大 NPU xibeigongyedaxue xbgydx",
+    "key985": true,
+    "tone": {
+      "hex": "#05458d"
+    }
+  },
+  {
+    "id": "xidian",
+    "zh": "西安电子科技大学",
+    "en": "Xidian University",
+    "alias": "西电 XDU xiandianzikejidaxue xadzkjdx",
+    "key985": false,
+    "tone": {
+      "hex": "#ab2931"
+    }
+  },
+  {
+    "id": "chd",
+    "zh": "长安大学",
+    "en": "Chang'an University",
+    "alias": "长大 changandaxue cadx",
+    "key985": false,
+    "tone": {
+      "hex": "#d41f16"
+    }
+  },
+  {
+    "id": "nwsuaf",
+    "zh": "西北农林科技大学",
+    "en": "Northwest A&F University",
+    "alias": "西农 NWAFU xibeinonglinkejidaxue xbnlkjdx",
+    "key985": true,
+    "tone": {
+      "hex": "#c3a34f"
+    }
+  },
+  {
+    "id": "snnu",
+    "zh": "陕西师范大学",
+    "en": "Shaanxi Normal University",
+    "alias": "陕师大 shanxishifandaxue sxsfdx",
+    "key985": false,
+    "tone": {
+      "hex": "#90150f"
+    }
+  },
+  {
+    "id": "fmmu",
+    "zh": "第四军医大学",
+    "en": "Air Force Medical University",
+    "alias": "空军军医大学 四军大 disijunyidaxue dsjydx",
+    "key985": false,
+    "tone": {
+      "hex": "#2467a3",
+      "suggested": true
+    }
+  },
+  {
+    "id": "lzu",
+    "zh": "兰州大学",
+    "en": "Lanzhou University",
+    "alias": "兰大 lanzhoudaxue lzdx",
+    "key985": true,
+    "tone": {
+      "hex": "#1a508a"
+    }
+  },
+  {
+    "id": "qhu",
+    "zh": "青海大学",
+    "en": "Qinghai University",
+    "alias": "青大 qinghaidaxue qhdx",
+    "key985": false,
+    "tone": {
+      "hex": "#020168"
+    }
+  },
+  {
+    "id": "nxu",
+    "zh": "宁夏大学",
+    "en": "Ningxia University",
+    "alias": "宁大 ningxiadaxue nxdx",
+    "key985": false,
+    "tone": {
+      "hex": "#005e74"
+    }
+  },
+  {
+    "id": "xju",
+    "zh": "新疆大学",
+    "en": "Xinjiang University",
+    "alias": "新大 xinjiangdaxue xjdx",
+    "key985": false,
+    "tone": {
+      "hex": "#cc030b"
+    }
+  },
+  {
+    "id": "shzu",
+    "zh": "石河子大学",
+    "en": "Shihezi University",
+    "alias": "石大 shihezidaxue shzdx",
+    "key985": false,
+    "tone": {
+      "hex": "#097b16"
+    }
+  }
+]

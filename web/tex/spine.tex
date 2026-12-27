@@ -1,0 +1,9 @@
+% Spine: a bound edge, the folio and a vertical running label.
+\renewcommand{\TSart}{%
+ \fill[darkred] (0,0) rectangle (11,90);
+ \fill[deepred] (0,76) rectangle (11,90);
+ \node[white,font=\bfseries\fontsize{10}{11}\selectfont] at (5.5,83) {\TSnum};
+ \node[white,anchor=west,rotate=90,font=\TSsmall] at (5.5,5) {\footerleft};
+}
+\renewcommand{\TSheader}{\vspace*{4.4mm}\TShead}
+\renewcommand{\TSfoot}{\footermid\hfill{\color{tsaccent}\rule[.4ex]{10mm}{.7pt}}}

@@ -1,0 +1,20 @@
+% Halo: a cropped pair of arcs and a tinted title field.
+\renewcommand{\TSart}{%
+ \ifnum\value{framenumber}=1
+  \fill[deepred!7!white] (160,0) circle[radius=39mm];
+  \fill[deepred!16!white] (160,0) circle[radius=26mm];
+  \fill[deepred] (160,0) circle[radius=15mm];
+  \draw[deepred!55!white,line width=.55pt] (160,0) circle[radius=32mm];
+ \else
+ \begin{scope}
+  \clip (0,71) rectangle (160,90);
+  \fill[deepred!7!white] (0,71) rectangle (160,90);
+  \fill[deepred!18!white] (161,91) circle[radius=18mm];
+  \draw[deepred!54!white,line width=.55pt] (161,91) circle[radius=22mm];
+  \fill[deepred] (161,91) circle[radius=11mm];
+ \end{scope}\fi%
+}
+\renewcommand{\TSheader}{%
+  \vspace*{6mm}{\advance\rightskip by 15mm\color{darkred}\TShead}\vskip6mm%
+}
+\renewcommand{\TSfoot}{\footerleft\hskip2mm{\color{tsaccent}$\bullet$}\hskip2mm\footermid\hfill\color{tsaccent}\TSpage}

@@ -1,0 +1,12 @@
+% Marker: inline slide index and a short underline.
+\renewcommand{\TSheader}{%
+ \vspace*{4mm}%
+ {\usebeamerfont{frametitle}\bfseries\color{tsaccent}\TSnum\quad{\color{ink}\insertframetitle}\strut\par}%
+ \vskip2mm{\color{tsaccent}\hrule width 13mm height 1.8pt}%
+}
+\renewcommand{\TSart}{%
+ \fill[deepred!12!white] (0,0) rectangle (160,1.2);
+ \pgfmathsetmacro{\tsprogress}{min(160,160*\insertframenumber/max(1,\inserttotalframenumber))}
+ \fill[deepred] (0,0) rectangle (\tsprogress,1.2);
+}
+\renewcommand{\TSfoot}{\footerleft\hfill\footermid}

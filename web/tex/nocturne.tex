@@ -1,0 +1,13 @@
+% Nocturne: light ink on a dark canvas with a fine chapter rail.
+\definecolor{tsbase}{HTML}{151F31}
+\definecolor{tstone}{HTML}{F5F7FD}
+\definecolor{tsmute}{HTML}{C5CDDD}
+\colorlet{tsaccent}{deepred!32!white}
+\setbeamercolor{math text}{fg=tstone}
+\setbeamercolor{normal text}{fg=tstone,bg=}
+\setbeamercolor{itemize/enumerate body}{fg=tstone}
+\renewcommand{\TSart}{\fill[tsaccent] (0,89.2) rectangle (160,90);}
+\renewcommand{\TSheader}{%
+ \vspace*{5mm}\TShead\vskip2mm{\color{tsmute!28!tsbase}\hrule height .45pt}%
+}
+\renewcommand{\TSfoot}{{\color{tsaccent}\rule{1.4mm}{1.4mm}}\hskip2mm\footerleft\qquad\footermid\hfill{\color{tsaccent}\TSpage}}

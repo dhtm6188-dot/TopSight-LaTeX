@@ -67,7 +67,7 @@ function englishInstructions(o, skill, name) {
     "2. " +
       (skill
         ? "Copy [the template](assets/main.tex) into the working directory. Leave the installed skill unchanged."
-        : "Work in the attached main.tex.") +
+        : "Save the complete LaTeX source below the main.tex divider as main.tex and use it as the starting point.") +
       " Keep the " +
       name +
       " theme, accent " +
